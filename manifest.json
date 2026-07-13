@@ -1,0 +1,38 @@
+{
+  "name": "সোনামণিদের ইংরেজি শিক্ষা বই",
+  "short_name": "ইংরেজি শিক্ষা",
+  "description": "শিশুদের জন্য মজার ইংরেজি শেখার অ্যাপ - বর্ণমালা, শব্দ, সংখ্যা, ছড়া, গেমস ও কুইজ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7E8",
+  "theme_color": "#FFC745",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>সোনামণিদের ইংরেজি শিক্ষা বই</title>
+<meta name="theme-color" content="#FFC745">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --cream:#FFF7E8;
+    --yellow:#FFC745;
+    --sky:#3FA9E0;
+    --leaf:#5FBB63;
+    --coral:#FF6F59;
+    --navy:#22314A;
+    --card:#FFFFFF;
+    --shadow: 0 6px 0 rgba(34,49,74,0.15);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    font-family:'Nunito',sans-serif;
+    color:var(--navy);
+    overscroll-behavior:none;
+    min-height:100vh;
+  }
+  .bn{font-family:'Hind Siliguri',sans-serif;}
+  h1,h2,h3,.disp{font-family:'Baloo 2',sans-serif;}
+  #app{max-width:520px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:24px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;gap:10px;
+    padding:14px 16px;background:var(--yellow);
+    position:sticky;top:0;z-index:20;
+    box-shadow:0 3px 0 rgba(34,49,74,0.12);
+  }
+  .topbar h1{margin:0;font-size:1.1rem;color:var(--navy);}
+  .backbtn{
+    background:var(--card);border:none;border-radius:50%;
+    width:38px;height:38px;font-size:1.2rem;box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+  }
+  .stars-pill{
+    margin-left:auto;background:var(--card);border-radius:20px;padding:6px 12px;
+    font-weight:800;font-size:0.9rem;box-shadow:var(--shadow);
+  }
+
+  /* ---------- Home / Trail map ---------- */
+  .home-hero{padding:20px 20px 4px;text-align:center;}
+  .home-hero .disp{font-size:1.6rem;color:var(--navy);margin:6px 0 2px;}
+  .home-hero p{margin:0;color:#5b6b85;font-size:0.95rem;}
+  .trail{padding:10px 14px 40px;position:relative;}
+  .trail::before{
+    content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;
+    background:repeating-linear-gradient(180deg, var(--sky) 0 14px, transparent 14px 24px);
+    transform:translateX(-50%);z-index:0;border-radius:3px;
+  }
+  .node{
+    position:relative;z-index:1;display:flex;align-items:center;gap:12px;
+    margin:14px 0; cursor:pointer;
+  }
+  .node:nth-child(even){flex-direction:row-reverse;text-align:right;}
+  .node-circle{
+    flex:0 0 auto;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.3rem;color:#fff;
+    box-shadow:var(--shadow); border:4px solid var(--cream);
+  }
+  .node-label{
+    background:var(--card);border-radius:14px;padding:8px 12px;box-shadow:var(--shadow);
+    font-size:0.85rem;font-weight:700;max-width:230px;
+  }
+  .node-label small{display:block;font-weight:600;color:#6b7690;font-size:0.72rem;}
+  .node.locked .node-circle{background:#c7cede;}
+  .node.locked .node-label{color:#9aa4b8;}
+  .node.done .node-circle{background:var(--leaf);}
+  .node.current .node-circle{background:var(--coral); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+  .node .stars-mini{font-size:0.7rem;color:var(--yellow);}
+
+  /* ---------- Chapter view ---------- */
+  .chapter{padding:16px;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;}
+  .grid.two{grid-template-columns:repeat(2,1fr);}
+  .wcard{
+    background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;
+    box-shadow:var(--shadow); cursor:pointer; transition:transform .1s;
+  }
+  .wcard:active{transform:scale(0.94);}
+  .wcard .emo{font-size:2rem;}
+  .wcard .en{font-family:'Baloo 2',sans-serif;font-weight:700;margin-top:4px;font-size:1rem;color:var(--navy);}
+  .wcard .bnw{font-size:0.78rem;color:#6b7690;margin-top:1px;}
+  .sectitle{font-family:'Baloo 2',sans-serif;font-size:1.15rem;margin:18px 0 4px;color:var(--navy);}
+  .hint{font-size:0.85rem;color:#6b7690;margin:2px 0 8px;}
+
+  .bigbtn{
+    display:block;width:100%;background:var(--sky);color:#fff;border:none;border-radius:16px;
+    padding:14px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.05rem;
+    box-shadow:0 5px 0 #2b84ad; cursor:pointer;margin-top:16px;
+  }
+  .bigbtn.green{background:var(--leaf);box-shadow:0 5px 0 #3f8a42;}
+  .bigbtn.coral{background:var(--coral);box-shadow:0 5px 0 #c9503f;}
+  .bigbtn:active{transform:translateY(3px);box-shadow:none;}
+
+  .letter-tile{
+    background:var(--card);border-radius:14px;padding:10px 0;text-align:center;
+    font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.4rem;box-shadow:var(--shadow);cursor:pointer;
+  }
+  .letter-tile small{display:block;font-size:0.6rem;font-weight:600;color:#6b7690;margin-top:2px;}
+
+  /* Tracing */
+  #traceCanvas{background:#fff;border-radius:16px;box-shadow:var(--shadow);touch-action:none;display:block;margin:10px auto;}
+  .trace-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+  .chip{background:var(--card);border-radius:20px;padding:8px 14px;box-shadow:var(--shadow);font-weight:700;font-family:'Baloo 2',sans-serif;cursor:pointer;border:none;}
+  .chip.active{background:var(--yellow);}
+
+  /* number counting */
+  .dotgrid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;}
+  .dot{width:22px;height:22px;border-radius:50%;background:var(--coral);}
+
+  /* Rhymes */
+  .rhyme-card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px;}
+  .rhyme-card h3{margin:0 0 8px;font-size:1.1rem;color:var(--sky);}
+  .rhyme-card p{white-space:pre-line;line-height:1.7;margin:0;font-size:0.98rem;}
+
+  /* quiz */
+  .qbox{background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);text-align:center;}
+  .qopt{
+    display:block;width:100%;background:#EFF3FA;border:2px solid transparent;border-radius:12px;
+    padding:12px;margin:8px 0;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;
+  }
+  .qopt.correct{background:#DEF7E3;border-color:var(--leaf);}
+  .qopt.wrong{background:#FBE1DE;border-color:var(--coral);}
+  .qemoji{font-size:3.5rem;margin:6px 0;}
+  .progressbar{height:10px;background:#EFF3FA;border-radius:6px;overflow:hidden;margin-bottom:14px;}
+  .progressbar > div{height:100%;background:var(--leaf);}
+
+  /* memory game */
+  .memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .memcard{
+    aspect-ratio:1/1;background:var(--sky);border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:1.8rem;box-shadow:var(--shadow);cursor:pointer;
+  }
+  .memcard.hidden{background:var(--sky);}
+  .memcard.flip{background:#fff;}
+  .memcard.matched{background:#DEF7E3;}
+
+  .toast{
+    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+    background:var(--navy);color:#fff;padding:10px 18px;border-radius:20px;
+    font-weight:700;font-family:'Baloo 2',sans-serif;z-index:100;opacity:0;transition:opacity .3s;
+    pointer-events:none;
+  }
+  .toast.show{opacity:1;}
+  img.emoji{height:1em;width:1em;vertical-align:-0.15em;object-fit:contain;}
+
+  .creator-wrap{padding:6px 16px 26px;}
+  .creator-card{
+    background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:14px;
+  }
+  .creator-card img.avatar{
+    width:64px;height:64px;border-radius:50%;object-fit:cover;
+    border:3px solid var(--yellow);flex:0 0 auto;
+  }
+  .creator-info{flex:1;min-width:0;}
+  .creator-label{font-size:0.72rem;color:#8b95ab;font-weight:700;letter-spacing:0.5px;}
+  .creator-name{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.05rem;color:var(--navy);margin-top:2px;}
+  .creator-phone{margin-top:6px;}
+  .creator-phone a{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#25D366;color:#fff;text-decoration:none;
+    padding:6px 12px;border-radius:14px;font-weight:700;font-size:0.85rem;
+    box-shadow:0 3px 0 #1ea952;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast bn" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const alphabet = [];
+for(let i=0;i<26;i++){
+  const cap = String.fromCharCode(65+i);
+  const small = String.fromCharCode(97+i);
+  alphabet.push({cap, small});
+}
+const alphaWords = [
+ {en:"Apple",bn:"আপেল",emo:"🍎"},{en:"Ball",bn:"বল",emo:"⚽"},{en:"Cat",bn:"বিড়াল",emo:"🐱"},
+ {en:"Dog",bn:"কুকুর",emo:"🐶"},{en:"Elephant",bn:"হাতি",emo:"🐘"},{en:"Fish",bn:"মাছ",emo:"🐟"},
+ {en:"Goat",bn:"ছাগল",emo:"🐐"},{en:"Hat",bn:"টুপি",emo:"🎩"},{en:"Ice cream",bn:"আইসক্রিম",emo:"🍦"},
+ {en:"Juice",bn:"জুস",emo:"🧃"},{en:"Kite",bn:"ঘুড়ি",emo:"🪁"},{en:"Lion",bn:"সিংহ",emo:"🦁"},
+ {en:"Monkey",bn:"বানর",emo:"🐒"},{en:"Nest",bn:"বাসা",emo:"🪺"},{en:"Orange",bn:"কমলা",emo:"🍊"},
+ {en:"Parrot",bn:"টিয়া",emo:"🦜"},{en:"Queen",bn:"রানী",emo:"👸"},{en:"Rabbit",bn:"খরগোশ",emo:"🐰"},
+ {en:"Sun",bn:"সূর্য",emo:"☀️"},{en:"Tiger",bn:"বাघ",emo:"🐯"},{en:"Umbrella",bn:"ছাতা",emo:"☂️"},
+ {en:"Van",bn:"ভ্যান",emo:"🚐"},{en:"Watch",bn:"ঘড়ি",emo:"⌚"},{en:"Box",bn:"বাক্স",emo:"📦"},
+ {en:"Yak",bn:"ইয়াক",emo:"🐃"},{en:"Zebra",bn:"জেব্রা",emo:"🦓"}
+];
+const colours = [
+ {en:"Red",bn:"লাল",emo:"🔴"},{en:"Blue",bn:"নীল",emo:"🔵"},{en:"Green",bn:"সবুজ",emo:"🟢"},
+ {en:"Yellow",bn:"হলুদ",emo:"🟡"},{en:"Black",bn:"কালো",emo:"⚫"},{en:"White",bn:"সাদা",emo:"⚪"}
+];
+const shapes = [
+ {en:"Circle",bn:"বৃত্ত",emo:"⚪"},{en:"Square",bn:"বর্গ",emo:"◻️"},{en:"Triangle",bn:"ত্রিভুজ",emo:"🔺"},
+ {en:"Rectangle",bn:"আয়ত",emo:"▭"},{en:"Star",bn:"তারা",emo:"⭐"},{en:"Heart",bn:"হৃদয়",emo:"❤️"}
+];
+const animals = [
+ {en:"Cat",bn:"বিড়াল",emo:"🐱"},{en:"Dog",bn:"কুকুর",emo:"🐶"},{en:"Lion",bn:"সিংহ",emo:"🦁"},
+ {en:"Tiger",bn:"বাघ",emo:"🐯"},{en:"Elephant",bn:"হাতি",emo:"🐘"},{en:"Monkey",bn:"বানর",emo:"🐒"}
+];
+const birds = [
+ {en:"Crow",bn:"কাক",emo:"🐦‍⬛"},{en:"Parrot",bn:"টিয়া",emo:"🦜"},{en:"Dove",bn:"ঘুঘু",emo:"🕊️"},{en:"Peacock",bn:"ময়ূর",emo:"🦚"}
+];
+const fruits = [
+ {en:"Apple",bn:"আপেল",emo:"🍎"},{en:"Mango",bn:"আম",emo:"🥭"},{en:"Banana",bn:"কলা",emo:"🍌"},
+ {en:"Orange",bn:"কমলা",emo:"🍊"},{en:"Grapes",bn:"আঙুর",emo:"🍇"}
+];
+const vegetables = [
+ {en:"Potato",bn:"আলু",emo:"🥔"},{en:"Tomato",bn:"টমেটো",emo:"🍅"},{en:"Carrot",bn:"গাজর",emo:"🥕"},{en:"Onion",bn:"পেঁয়াজ",emo:"🧅"}
+];
+const bodyParts = [
+ {en:"Head",bn:"মাথা",emo:"🧑‍🦱"},{en:"Eyes",bn:"চোখ",emo:"👀"},{en:"Nose",bn:"নাক",emo:"👃"},
+ {en:"Mouth",bn:"মুখ",emo:"👄"},{en:"Hands",bn:"হাত",emo:"✋"},{en:"Legs",bn:"পা",emo:"🦵"}
+];
+const family = [
+ {en:"Father",bn:"বাবা",emo:"👨"},{en:"Mother",bn:"মা",emo:"👩"},{en:"Brother",bn:"ভাই",emo:"👦"},
+ {en:"Sister",bn:"বোন",emo:"👧"},{en:"Grandfather",bn:"দাদা",emo:"👴"},{en:"Grandmother",bn:"দাদি",emo:"👵"}
+];
+const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const daysBn = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const monthsBn = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const opposites = [
+ {a:"Big",ab:"বড়",b:"Small",bb:"ছোট",ea:"🐘",eb:"🐁"},
+ {a:"Hot",ab:"গরম",b:"Cold",bb:"ঠান্ডা",ea:"🔥",eb:"❄️"},
+ {a:"Up",ab:"উপর",b:"Down",bb:"নিচ",ea:"⬆️",eb:"⬇️"},
+ {a:"Happy",ab:"খুশি",b:"Sad",bb:"দুঃখী",ea:"😃",eb:"😢"}
+];
+const actions = [
+ {en:"Eat",bn:"খাওয়া",emo:"🍽️"},{en:"Run",bn:"দৌড়ানো",emo:"🏃"},{en:"Walk",bn:"হাঁটা",emo:"🚶"},
+ {en:"Jump",bn:"লাফ দেওয়া",emo:"🤸"},{en:"Read",bn:"পড়া",emo:"📖"},{en:"Write",bn:"লেখা",emo:"✍️"}
+];
+const sentences = [
+ {en:"I am a boy.",bn:"আমি একটি ছেলে।"},{en:"I am a girl.",bn:"আমি একটি মেয়ে।"},
+ {en:"This is a cat.",bn:"এটি একটি বিড়াল।"},{en:"It is a ball.",bn:"এটি একটি বল।"}
+];
+const rhymes = [
+ {title:"ABC Song", text:"A B C D E F G\nH I J K L M N O P\nQ R S\nT U V\nW X\nY and Z\nNow I know my A B Cs\nNext time won't you sing with me?"},
+ {title:"Twinkle Twinkle Little Star", text:"Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.\nTwinkle, twinkle, little star,\nHow I wonder what you are!"},
+ {title:"Baa Baa Black Sheep", text:"Baa, baa, black sheep,\nHave you any wool?\nYes sir, yes sir,\nThree bags full.\nOne for the master,\nOne for the dame,\nAnd one for the little boy\nWho lives down the lane."},
+ {title:"Johny Johny Yes Papa", text:"Johny Johny, Yes Papa,\nEating sugar? No Papa,\nTelling lies? No Papa,\nOpen your mouth, Ha Ha Ha!"}
+];
+
+const chapters = [
+ {id:1,title:"English Alphabet",bn:"ইংরেজি বর্ণমালা",type:"alphabet"},
+ {id:2,title:"Phonics",bn:"ধ্বনি পরিচিতি",type:"phonics"},
+ {id:3,title:"Alphabet Words",bn:"বর্ণ দিয়ে শব্দ",type:"words",data:alphaWords},
+ {id:4,title:"Tracing & Handwriting",bn:"লেখা অনুশীলন",type:"tracing"},
+ {id:5,title:"Numbers",bn:"সংখ্যা",type:"numbers"},
+ {id:6,title:"Colours",bn:"রং",type:"words",data:colours},
+ {id:7,title:"Shapes",bn:"আকার",type:"words",data:shapes},
+ {id:8,title:"Animals",bn:"প্রাণী",type:"words",data:animals},
+ {id:9,title:"Birds",bn:"পাখি",type:"words",data:birds},
+ {id:10,title:"Fruits",bn:"ফল",type:"words",data:fruits},
+ {id:11,title:"Vegetables",bn:"সবজি",type:"words",data:vegetables},
+ {id:12,title:"Body Parts",bn:"শরীরের অঙ্গ",type:"words",data:bodyParts},
+ {id:13,title:"Family Members",bn:"পরিবার",type:"words",data:family},
+ {id:14,title:"Days & Months",bn:"বার ও মাস",type:"daysmonths"},
+ {id:15,title:"Opposite Words",bn:"বিপরীত শব্দ",type:"opposites"},
+ {id:16,title:"Action Words",bn:"কাজের শব্দ",type:"words",data:actions},
+ {id:17,title:"Simple Sentences",bn:"সহজ বাক্য",type:"sentences"},
+ {id:18,title:"Rhymes",bn:"ছড়া",type:"rhymes"},
+ {id:19,title:"Fun Games",bn:"খেলা",type:"games"},
+ {id:20,title:"Quiz",bn:"কুইজ",type:"quiz"}
+];
+const nodeColors = ["#3FA9E0","#FF6F59","#5FBB63","#FFC745"];
+
+/* ================= REAL IMAGES FOR EMOJI ================= */
+/* Emoji glyphs render poorly/blank on many Android phones & browsers.
+   twemoji swaps every emoji character for an actual colour image (svg),
+   so pictures always look the same and are always clear for kids. */
+const TWEMOJI_BASE = 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/';
+function emojiFy(node){
+  if(window.twemoji && node){
+    try{
+      twemoji.parse(node, {folder:'svg', ext:'.svg', base: TWEMOJI_BASE});
+    }catch(e){}
+  }
+}
+
+/* ================= STATE ================= */
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem('esb_progress')) || {unlocked:1, stars:{}}; }
+  catch(e){ return {unlocked:1, stars:{}}; }
+}
+function saveProgress(p){ localStorage.setItem('esb_progress', JSON.stringify(p)); }
+let progress = loadProgress();
+
+function totalStars(){
+  return Object.values(progress.stars).reduce((a,b)=>a+b,0);
+}
+function completeChapter(id, stars){
+  stars = Math.max(stars, progress.stars[id]||0);
+  progress.stars[id]=stars;
+  if(progress.unlocked===id) progress.unlocked = id+1;
+  saveProgress(progress);
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  emojiFy(t);
+  setTimeout(()=>t.classList.remove('show'), 1600);
+}
+
+/* ================= SPEECH ================= */
+function speak(text, lang){
+  lang = lang || 'en-US';
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ================= ROUTER ================= */
+const app = document.getElementById('app');
+let route = {view:'home'};
+
+function render(){
+  if(route.view==='home') return renderHome();
+  if(route.view==='chapter') return renderChapter(route.id);
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  let nodes = chapters.map(ch=>{
+    const stars = progress.stars[ch.id]||0;
+    const state = ch.id < progress.unlocked ? 'done' : (ch.id===progress.unlocked ? 'current':'locked');
+    const color = nodeColors[(ch.id-1)%nodeColors.length];
+    return `
+    <div class="node ${state}" data-id="${ch.id}">
+      <div class="node-circle" style="${state!=='locked'?`background:${color}`:''}">${state==='locked'?'🔒':ch.id}</div>
+      <div class="node-label">
+        ${ch.title}
+        <small class="bn">${ch.bn}</small>
+        ${stars>0?`<span class="stars-mini">${'⭐'.repeat(stars)}</span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="topbar">
+      <h1 class="bn disp">📚 সোনামণিদের ইংরেজি শিক্ষা</h1>
+      <div class="stars-pill">⭐ ${totalStars()}</div>
+    </div>
+    <div class="home-hero">
+      <div class="disp">English Learning Path</div>
+      <p class="bn">ধাপে ধাপে শিখো, তারা জমাও, নতুন অধ্যায় খুলো!</p>
+    </div>
+    <div class="trail">${nodes}</div>
+    <div class="creator-wrap">
+      <div class="creator-card">
+        <img class="avatar" src="data:image/jpeg;base64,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" alt="Creator">
+        <div class="creator-info">
+          <div class="creator-label bn">তৈরি করেছেন</div>
+          <div class="creator-name">Khan Md. Abu Hanifa</div>
+          <div class="creator-phone">
+            <a href="https://wa.me/8801983799617" target="_blank" rel="noopener">📱 01983799617</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  app.querySelectorAll('.node').forEach(n=>{
+    n.addEventListener('click', ()=>{
+      const id = parseInt(n.dataset.id);
+      const state = id < progress.unlocked ? 'done' : (id===progress.unlocked?'current':'locked');
+      if(state==='locked'){ showToast('আগের অধ্যায় শেষ করো আগে! 🔒'); return; }
+      route = {view:'chapter', id};
+      render();
+    });
+  });
+  emojiFy(app);
+}
+
+/* ---------- CHAPTER SHELL ---------- */
+function chapterShell(ch, innerHtml){
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="backbtn" id="backBtn">←</button>
+      <h1>${ch.title} <span class="bn" style="font-size:0.75rem;display:block;color:#5b6b85;">${ch.bn}</span></h1>
+      <div class="stars-pill">⭐ ${totalStars()}</div>
+    </div>
+    <div class="chapter">${innerHtml}</div>
+  `;
+  document.getElementById('backBtn').addEventListener('click', ()=>{route={view:'home'}; render();});
+  emojiFy(app);
+}
+
+function renderChapter(id){
+  const ch = chapters.find(c=>c.id===id);
+  if(!ch) return renderHome();
+  if(ch.type==='alphabet') return renderAlphabetChapter(ch);
+  if(ch.type==='phonics') return renderPhonicsChapter(ch);
+  if(ch.type==='words') return renderWordsChapter(ch);
+  if(ch.type==='tracing') return renderTracingChapter(ch);
+  if(ch.type==='numbers') return renderNumbersChapter(ch);
+  if(ch.type==='daysmonths') return renderDaysMonthsChapter(ch);
+  if(ch.type==='opposites') return renderOppositesChapter(ch);
+  if(ch.type==='sentences') return renderSentencesChapter(ch);
+  if(ch.type==='rhymes') return renderRhymesChapter(ch);
+  if(ch.type==='games') return renderGamesChapter(ch);
+  if(ch.type==='quiz') return renderQuizChapter(ch);
+}
+
+/* ---------- 1. ALPHABET ---------- */
+function renderAlphabetChapter(ch){
+  const tiles = alphabet.map(l=>`
+    <div class="letter-tile" data-cap="${l.cap}" data-small="${l.small}">
+      ${l.cap}${l.small}
+      <small>tap to hear</small>
+    </div>`).join('');
+  chapterShell(ch, `
+    <div class="sectitle">A–Z Capital & Small Letters</div>
+    <div class="hint bn">অক্ষরে ক্লিক করে উচ্চারণ শোনো</div>
+    <div class="grid">${tiles}</div>
+    <button class="bigbtn" id="songBtn">🎵 Sing the Alphabet Song</button>
+    <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
+  `);
+  app.querySelectorAll('.letter-tile').forEach(t=>{
+    t.addEventListener('click', ()=>speak(t.dataset.cap));
+  });
+  document.getElementById('songBtn').addEventListener('click', ()=>{
+    speak("A B C D E F G, H I J K L M N O P, Q R S, T U V, W X, Y and Z. Now I know my A B Cs, next time won't you sing with me?");
+  });
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    completeChapter(ch.id, 3);
+    showToast('চমৎকার! ⭐⭐⭐ পেলে!');
+    route={view:'home'}; render();
+  });
+}
+
+/* ---------- 2. PHONICS ---------- */
+function renderPhonicsChapter(ch){
+  const vowelPairs = [
+    {short:"cat", long:"cake"}, {short:"pet", long:"Pete"}, {short:"bit", long:"bike"},
+    {short:"hop", long:"hope"}, {short:"cub", long:"cube"}
+  ];
+  const blend = [{parts:["c","a","t"], word:"cat", emo:"🐱"},{parts:["d","o","g"], word:"dog", emo:"🐶"},{parts:["s","u","n"], word:"sun", emo:"☀️"}];
+  const letterRow = alphabet.map(l=>`<div class="letter-tile" data-l="${l.small}">${l.cap}<small>sound</small></div>`).join('');
+  chapterShell(ch, `
+    <div class="sectitle">Letter Sounds A–Z</div>
+    <div class="hint bn">প্রতিটি অক্ষরের ধ্বনি শোনো</div>
+    <div class="grid">${letterRow}</div>
+
+    <div class="sectitle">Short & Long Vowel Sounds</div>
+    <div class="hint bn">দুটো শব্দের পার্থক্য শোনো — একটি ছোট স্বরধ্বনি, একটি লম্বা</div>
+    ${vowelPairs.map((p,i)=>`
+      <div class="qbox" style="margin-bottom:10px;display:flex;justify-content:space-around;align-items:center;">
+        <button class="chip" data-w="${p.short}">🔉 ${p.short}</button>
+        <span class="bn" style="font-size:0.8rem;">বনাম</span>
+        <button class="chip" data-w="${p.long}">🔊 ${p.long}</button>
+      </div>`).join('')}
+
+    <div class="sectitle">Blending Sounds</div>
+    <div class="hint bn">অক্ষরগুলো জুড়ে শব্দ তৈরি করো</div>
+    ${blend.map(b=>`
+      <div class="qbox" style="margin-bottom:10px;">
+        <div style="font-size:1.6rem;">${b.parts.join(' - ')} <button class="chip" data-blend="${b.parts.join(' ')}">▶️</button></div>
+        <div style="margin-top:6px;">➡️ <b>${b.word}</b> ${b.emo} <button class="chip" data-w="${b.word}">🔊</button></div>
+      </div>`).join('')}
+    <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
+  `);
+  app.querySelectorAll('.letter-tile').forEach(t=>t.addEventListener('click', ()=>speak(t.dataset.l)));
+  app.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click', ()=>speak(b.dataset.w)));
+  app.querySelectorAll('[data-blend]').forEach(b=>b.addEventListener('click', ()=>speak(b.dataset.blend.split(' ').join('... '))));
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    completeChapter(ch.id, 3); showToast('দারুণ! ⭐⭐⭐ পেলে!'); route={view:'home'}; render();
+  });
+}
+
+/* ---------- generic WORDS chapter ---------- */
+function renderWordsChapter(ch){
+  const cards = ch.data.map((w,i)=>`
+    <div class="wcard" data-idx="${i}">
+      <div class="emo">${w.emo}</div>
+      <div class="en">${w.en}</div>
+      <div class="bnw bn">${w.bn}</div>
+    </div>`).join('');
+  chapterShell(ch, `
+    <div class="sectitle">${ch.title}</div>
+    <div class="hint bn">কার্ডে ক্লিক করে উচ্চারণ শোনো</div>
+    <div class="grid">${cards}</div>
+    <button class="bigbtn" id="quizBtn">📝 মিনি কুইজ দাও</button>
+  `);
+  app.querySelectorAll('.wcard').forEach(c=>{
+    c.addEventListener('click', ()=>speak(ch.data[c.dataset.idx].en));
+  });
+  document.getElementById('quizBtn').addEventListener('click', ()=>runMiniQuiz(ch, ch.data));
+}
+
+/* mini quiz used by several chapters: shows emoji, pick correct EN word among 3 */
+function runMiniQuiz(ch, data){
+  let qIndex = 0, score = 0;
+  const qCount = Math.min(5, data.length);
+  const shuffled = [...data].sort(()=>Math.random()-0.5).slice(0,qCount);
+
+  function showQ(){
+    if(qIndex>=qCount){ return showResult(); }
+    const correct = shuffled[qIndex];
+    let opts = [correct];
+    while(opts.length<3 && data.length>=3){
+      const cand = data[Math.floor(Math.random()*data.length)];
+      if(!opts.find(o=>o.en===cand.en)) opts.push(cand);
+    }
+    opts.sort(()=>Math.random()-0.5);
+    chapterShell(ch, `
+      <div class="progressbar"><div style="width:${(qIndex/qCount)*100}%"></div></div>
+      <div class="qbox">
+        <div class="qemoji">${correct.emo}</div>
+        <div class="bn hint">এই ছবিটির ইংরেজি নাম কোনটি?</div>
+        ${opts.map(o=>`<button class="qopt" data-en="${o.en}">${o.en}</button>`).join('')}
+      </div>
+    `);
+    app.querySelectorAll('.qopt').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const isCorrect = b.dataset.en===correct.en;
+        app.querySelectorAll('.qopt').forEach(x=>{
+          if(x.dataset.en===correct.en) x.classList.add('correct');
+          else if(x===b) x.classList.add('wrong');
+          x.style.pointerEvents='none';
+        });
+        if(isCorrect) score++;
+        speak(correct.en);
+        setTimeout(()=>{ qIndex++; showQ(); }, 900);
+      });
+    });
+  }
+  function showResult(){
+    const stars = score>=qCount ? 3 : score>=Math.ceil(qCount*0.6) ? 2 : 1;
+    completeChapter(ch.id, stars);
+    chapterShell(ch, `
+      <div class="qbox">
+        <div class="disp" style="font-size:1.3rem;">তুমি পেয়েছো ${score}/${qCount}</div>
+        <div style="font-size:2rem;margin:10px 0;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+        <button class="bigbtn green" id="homeBtn">🏠 হোমে ফিরে যাও</button>
+      </div>
+    `);
+    document.getElementById('homeBtn').addEventListener('click', ()=>{route={view:'home'};render();});
+  }
+  showQ();
+}
+
+/* ---------- 4. TRACING ---------- */
+function renderTracingChapter(ch){
+  chapterShell(ch, `
+    <div class="sectitle">Letter Tracing Practice</div>
+    <div class="hint bn">নিচের অক্ষর বেছে নাও এবং আঙুল দিয়ে লেখার অনুশীলন করো</div>
+    <div class="trace-controls" id="letterPicker"></div>
+    <canvas id="traceCanvas" width="280" height="280"></canvas>
+    <div class="trace-controls">
+      <button class="chip" id="clearBtn">🧹 মুছে ফেলো</button>
+      <button class="chip" id="hearBtn">🔊 শুনো</button>
+    </div>
+    <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
+  `);
+  const picker = document.getElementById('letterPicker');
+  let current = 'A';
+  ['A','B','C','D','E','a','b','c','d','e'].forEach(l=>{
+    const b=document.createElement('button');
+    b.className='chip'+(l===current?' active':'');
+    b.textContent=l; b.dataset.l=l;
+    b.addEventListener('click', ()=>{
+      current=l;
+      picker.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      b.classList.add('active');
+      drawGuide();
+    });
+    picker.appendChild(b);
+  });
+
+  const canvas = document.getElementById('traceCanvas');
+  const ctx = canvas.getContext('2d');
+  function drawGuide(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#fff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.font="220px 'Baloo 2', sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillStyle="#EFF3FA"; ctx.strokeStyle="#c7cede"; ctx.lineWidth=2;
+    ctx.fillText(current, canvas.width/2, canvas.height/2+10);
+  }
+  drawGuide();
+  let drawing=false;
+  function pos(e){
+    const r=canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return {x:(t.clientX-r.left)*(canvas.width/r.width), y:(t.clientY-r.top)*(canvas.height/r.height)};
+  }
+  function start(e){ drawing=true; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); e.preventDefault(); }
+  function move(e){ if(!drawing) return; const p=pos(e); ctx.lineTo(p.x,p.y); ctx.strokeStyle="#FF6F59"; ctx.lineWidth=8; ctx.lineCap="round"; ctx.stroke(); e.preventDefault(); }
+  function end(){ drawing=false; }
+  canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start); canvas.addEventListener('touchmove', move); canvas.addEventListener('touchend', end);
+
+  document.getElementById('clearBtn').addEventListener('click', drawGuide);
+  document.getElementById('hearBtn').addEventListener('click', ()=>speak(current));
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    completeChapter(ch.id, 3); showToast('সুন্দর লিখেছো! ⭐⭐⭐'); route={view:'home'}; render();
+  });
+}
+
+/* ---------- 5. NUMBERS ---------- */
+const numberNames = ["zero","one","two","three","four","five","six","seven","eight","nine","ten",
+"eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
+function numberWord(n){
+  if(n<=20) return numberNames[n];
+  const tens=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  const t=Math.floor(n/10), o=n%10;
+  if(n===100) return "one hundred";
+  return o===0 ? tens[t] : tens[t]+"-"+numberNames[o];
+}
+function renderNumbersChapter(ch){
+  let grid100='';
+  for(let i=1;i<=100;i++) grid100 += `<div class="letter-tile" style="font-size:1rem;padding:8px 0;" data-n="${i}">${i}</div>`;
+  let countRows='';
+  for(let i=1;i<=10;i++){
+    countRows += `<div class="qbox" style="margin-bottom:8px;display:flex;align-items:center;gap:10px;">
+      <div class="dotgrid" style="flex:1;justify-content:flex-start;">${'<div class="dot"></div>'.repeat(i)}</div>
+      <button class="chip" data-n="${i}">${i} = ${numberWord(i)} 🔊</button>
+    </div>`;
+  }
+  chapterShell(ch, `
+    <div class="sectitle">Counting Objects (1–10)</div>
+    <div class="hint bn">বিন্দু গুনে সংখ্যার নাম শোনো</div>
+    ${countRows}
+    <div class="sectitle">Numbers 1–100</div>
+    <div class="hint bn">সংখ্যায় ক্লিক করে ইংরেজি নাম শোনো</div>
+    <div class="grid" style="grid-template-columns:repeat(6,1fr);">${grid100}</div>
+    <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
+  `);
+  app.querySelectorAll('[data-n]').forEach(el=>{
+    el.addEventListener('click', ()=>speak(numberWord(parseInt(el.dataset.n))));
+  });
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    completeChapter(ch.id, 3); showToast('অসাধারণ! ⭐⭐⭐'); route={view:'home'}; render();
+  });
+}
+
+/* ---------- 14. DAYS & MONTHS ---------- */
+function renderDaysMonthsChapter(ch){
+  chapterShell(ch, `
+    <div class="sectitle">Seven Days</div>
+    <div class="grid two">
+      ${days.map((d,i)=>`<div class="wcard" data-en="${d}"><div class="en">${d}</div><div class="bnw bn">${daysBn[i]}</div></div>`).join('')}
+    </div>
+    <div class="sectitle">Twelve Months</div>
+    <div class="grid two">
+      ${months.map((m,i)=>`<div class="wcard" data-en="${m}"><div class="en">${m}</div><div class="bnw bn">${monthsBn[i]}</div></div>`).join('')}
+    </div>
+    <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
+  `);
+  app.querySelectorAll('.wcard').forEach(c=>c.addEventListener('click', ()=>speak(c.dataset.en)));
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    completeChapter(ch.id, 3); showToast('চমৎকার! ⭐⭐⭐'); route={view:'home'}; render();
+  });
+}
+
+/* ---------- 15. OPPOSITES ---------- */
+function renderOppositesChapter(ch){
+  chapterShell(ch, `
+    <div class="sectitle">Opposite Words</div>
+    <div class="hint bn">জোড়া শব্দে ক্লিক করে শোনো</div>
+    ${opposites.map(o=>`
+      <div class="qbox" style="margin-bottom:10px;display:flex;justify-content:space-around;align-items:center;">
+        <div data-en="${o.a}" style="cursor:pointer;"><div style="font-size:2rem;">${o.ea}</div><b>${o.a}</b><div class="bn" style="font-size:0.8rem;">${o.ab}</div></div>
+        <div class="bn" style="font-size:0.85rem;">↔️</div>
+        <div data-en="${o.b}" style="cursor:pointer;"><div style="font-size:2rem;">${o.eb}</div><b>${o.b}</b><div class="bn" style="font-size:0.8rem;">${o.bb}</div></div>
+      </div>`).join('')}
+    <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
+  `);
+  app.querySelectorAll('[data-en]').forEach(el=>el.addEventListener('click', ()=>speak(el.dataset.en)));
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    completeChapter(ch.id, 3); showToast('দারুণ! ⭐⭐⭐'); route={view:'home'}; render();
+  });
+}
+
+/* ---------- 17. SENTENCES ---------- */
+function renderSentencesChapter(ch){
+  chapterShell(ch, `
+    <div class="sectitle">Simple Sentences</div>
+    <div class="hint bn">বাক্যে ক্লিক করে পুরো বাক্যটি শোনো</div>
+    ${sentences.map(s=>`
+      <div class="qbox" style="margin-bottom:10px;" data-en="${s.en}">
+        <div style="font-size:1.15rem;font-weight:700;">${s.en}</div>
+        <div class="bn" style="color:#6b7690;margin-top:4px;">${s.bn}</div>
+      </div>`).join('')}
+    <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
+  `);
+  app.querySelectorAll('[data-en]').forEach(el=>el.addEventListener('click', ()=>speak(el.dataset.en)));
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    completeChapter(ch.id, 3); showToast('সাবাশ! ⭐⭐⭐'); route={view:'home'}; render();
+  });
+}
+
+/* ---------- 18. RHYMES ---------- */
+function renderRhymesChapter(ch){
+  chapterShell(ch, `
+    <div class="sectitle">Rhymes</div>
+    <div class="hint bn">ছড়া পড়ো ও শোনো</div>
+    ${rhymes.map((r,i)=>`
+      <div class="rhyme-card">
+        <h3>${r.title}</h3>
+        <p>${r.text}</p>
+        <button class="chip" data-i="${i}" style="margin-top:8px;">🔊 শুনো</button>
+      </div>`).join('')}
+    <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
+  `);
+  app.querySelectorAll('[data-i]').forEach(b=>{
+    b.addEventListener('click', ()=>speak(rhymes[b.dataset.i].text.replace(/\n/g,'. ')));
+  });
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    completeChapter(ch.id, 3); showToast('বাহ্‌! ⭐⭐⭐'); route={view:'home'}; render();
+  });
+}
+
+/* ---------- 19. GAMES ---------- */
+function renderGamesChapter(ch){
+  chapterShell(ch, `
+    <div class="sectitle">Fun Games</div>
+    <div class="hint bn">একটি খেলা বেছে নাও</div>
+    <button class="bigbtn" id="matchBtn">🖼️ Match the Picture</button>
+    <button class="bigbtn coral" id="missBtn">🔤 Missing Letter</button>
+    <button class="bigbtn green" id="memBtn">🧠 Memory Game</button>
+    <button class="bigbtn" id="finishBtn" style="background:#8b95ab;box-shadow:0 5px 0 #6b7690;">✅ Chapter শেষ করো</button>
+  `);
+  document.getElementById('matchBtn').addEventListener('click', ()=>runMiniQuiz(ch, animals.concat(fruits, colours)));
+  document.getElementById('missBtn').addEventListener('click', ()=>runMissingLetterGame(ch));
+  document.getElementById('memBtn').addEventListener('click', ()=>runMemoryGame(ch));
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    completeChapter(ch.id, 3); showToast('খেলাধুলায় সেরা! ⭐⭐⭐'); route={view:'home'}; render();
+  });
+}
+
+function runMissingLetterGame(ch){
+  const pool = alphaWords.filter(w=>w.en.length>=3);
+  let qIndex=0, score=0; const qCount=5;
+  const shuffled=[...pool].sort(()=>Math.random()-0.5).slice(0,qCount);
+  function showQ(){
+    if(qIndex>=qCount) return showResult();
+    const w = shuffled[qIndex];
+    const pos = Math.floor(Math.random()*w.en.length);
+    const missingChar = w.en[pos].toLowerCase();
+    const display = w.en.split('').map((c,i)=> i===pos? '_' : c).join('');
+    let opts = [missingChar];
+    while(opts.length<3){
+      const rc = String.fromCharCode(97+Math.floor(Math.random()*26));
+      if(!opts.includes(rc)) opts.push(rc);
+    }
+    opts.sort(()=>Math.random()-0.5);
+    chapterShell(ch, `
+      <div class="progressbar"><div style="width:${(qIndex/qCount)*100}%"></div></div>
+      <div class="qbox">
+        <div class="qemoji">${w.emo}</div>
+        <div style="font-size:1.8rem;font-weight:800;letter-spacing:2px;">${display}</div>
+        <div class="bn hint" style="margin-top:8px;">সঠিক অক্ষরটি বেছে নাও</div>
+        ${opts.map(o=>`<button class="qopt" data-c="${o}">${o.toUpperCase()}</button>`).join('')}
+      </div>
+    `);
+    app.querySelectorAll('.qopt').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const isCorrect = b.dataset.c===missingChar;
+        app.querySelectorAll('.qopt').forEach(x=>{
+          if(x.dataset.c===missingChar) x.classList.add('correct');
+          else if(x===b) x.classList.add('wrong');
+          x.style.pointerEvents='none';
+        });
+        if(isCorrect) score++;
+        speak(w.en);
+        setTimeout(()=>{ qIndex++; showQ(); }, 900);
+      });
+    });
+  }
+  function showResult(){
+    const stars = score>=qCount?3:score>=3?2:1;
+    completeChapter(ch.id, stars);
+    chapterShell(ch, `
+      <div class="qbox">
+        <div class="disp" style="font-size:1.3rem;">তুমি পেয়েছো ${score}/${qCount}</div>
+        <div style="font-size:2rem;margin:10px 0;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+        <button class="bigbtn green" id="homeBtn">🏠 হোমে ফিরে যাও</button>
+      </div>`);
+    document.getElementById('homeBtn').addEventListener('click', ()=>{route={view:'home'};render();});
+  }
+  showQ();
+}
+
+function runMemoryGame(ch){
+  const pool = [...animals, ...fruits].sort(()=>Math.random()-0.5).slice(0,8);
+  let cards = pool.concat(pool).map((c,i)=>({...c, uid:i}));
+  cards.sort(()=>Math.random()-0.5);
+  let flipped=[]; let matched=0; let lock=false;
+  chapterShell(ch, `
+    <div class="sectitle">Memory Game</div>
+    <div class="hint bn">একই ছবির জোড়া মিলাও</div>
+    <div class="memgrid" id="memgrid"></div>
+  `);
+  const grid = document.getElementById('memgrid');
+  cards.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='memcard hidden'; d.dataset.i=i; d.dataset.en=c.en;
+    d.textContent='❓';
+    d.addEventListener('click', ()=>{
+      if(lock || d.classList.contains('matched') || d.classList.contains('flip')) return;
+      d.classList.remove('hidden'); d.classList.add('flip'); d.textContent=c.emo;
+      emojiFy(d);
+      flipped.push(d);
+      if(flipped.length===2){
+        lock=true;
+        setTimeout(()=>{
+          if(flipped[0].dataset.en===flipped[1].dataset.en){
+            flipped.forEach(f=>f.classList.add('matched'));
+            matched++;
+            speak(flipped[0].dataset.en);
+            if(matched===pool.length){
+              const stars=3;
+              completeChapter(ch.id, stars);
+              setTimeout(()=>{ showToast('তুমি সব জোড়া মিলিয়েছো! ⭐⭐⭐'); route={view:'home'}; render(); }, 700);
+            }
+          } else {
+            flipped.forEach(f=>{ f.classList.remove('flip'); f.classList.add('hidden'); f.textContent='❓'; emojiFy(f); });
+          }
+          flipped=[]; lock=false;
+        }, 700);
+      }
+    });
+    grid.appendChild(d);
+  });
+  emojiFy(grid);
+}
+
+/* ---------- 20. QUIZ (mixed) ---------- */
+function renderQuizChapter(ch){
+  const bank = [...alphaWords, ...colours, ...shapes, ...animals, ...fruits, ...vegetables, ...bodyParts, ...family, ...actions];
+  chapterShell(ch, `
+    <div class="sectitle">Final Quiz</div>
+    <div class="hint bn">সব অধ্যায় থেকে মিশ্র প্রশ্ন থাকবে — প্রস্তুত?</div>
+    <button class="bigbtn" id="startBtn">🚀 কুইজ শুরু করো</button>
+  `);
+  document.getElementById('startBtn').addEventListener('click', ()=>{
+    const bigCh = {...ch}; // reuse mini quiz engine but with 10 questions
+    runBigQuiz(bigCh, bank);
+  });
+}
+function runBigQuiz(ch, data){
+  let qIndex=0, score=0; const qCount=10;
+  const shuffled=[...data].sort(()=>Math.random()-0.5).slice(0,qCount);
+  function showQ(){
+    if(qIndex>=qCount) return showResult();
+    const correct = shuffled[qIndex];
+    let opts=[correct];
+    while(opts.length<4){
+      const cand = data[Math.floor(Math.random()*data.length)];
+      if(!opts.find(o=>o.en===cand.en)) opts.push(cand);
+    }
+    opts.sort(()=>Math.random()-0.5);
+    chapterShell(ch, `
+      <div class="progressbar"><div style="width:${(qIndex/qCount)*100}%"></div></div>
+      <div class="qbox">
+        <div class="qemoji">${correct.emo}</div>
+        <div class="bn hint">এই ছবিটির ইংরেজি নাম কোনটি?</div>
+        ${opts.map(o=>`<button class="qopt" data-en="${o.en}">${o.en}</button>`).join('')}
+      </div>`);
+    app.querySelectorAll('.qopt').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const isCorrect=b.dataset.en===correct.en;
+        app.querySelectorAll('.qopt').forEach(x=>{
+          if(x.dataset.en===correct.en) x.classList.add('correct');
+          else if(x===b) x.classList.add('wrong');
+          x.style.pointerEvents='none';
+        });
+        if(isCorrect) score++;
+        speak(correct.en);
+        setTimeout(()=>{ qIndex++; showQ(); }, 900);
+      });
+    });
+  }
+  function showResult(){
+    const stars = score>=9?3:score>=6?2:1;
+    completeChapter(ch.id, stars);
+    chapterShell(ch, `
+      <div class="qbox">
+        <div class="disp" style="font-size:1.3rem;">তুমি পেয়েছো ${score}/${qCount}</div>
+        <div style="font-size:2rem;margin:10px 0;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+        <div class="bn" style="margin-top:6px;">${score>=9?'অসাধারণ! তুমি ইংরেজিতে দক্ষ হয়ে উঠছো!':'আরও অনুশীলন করো, তুমি পারবে!'}</div>
+        <button class="bigbtn green" id="homeBtn">🏠 হোমে ফিরে যাও</button>
+      </div>`);
+    document.getElementById('homeBtn').addEventListener('click', ()=>{route={view:'home'};render();});
+  }
+  showQ();
+}
+
+/* ================= INIT ================= */
+render();
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
