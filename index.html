@@ -119,6 +119,7 @@
   /* Tracing */
   #traceCanvas{background:#fff;border-radius:16px;box-shadow:var(--shadow);touch-action:none;display:block;margin:10px auto;}
   .trace-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+  #letterPicker{max-height:160px;overflow-y:auto;padding:4px;}
   .chip{background:var(--card);border-radius:20px;padding:8px 14px;box-shadow:var(--shadow);font-weight:700;font-family:'Baloo 2',sans-serif;cursor:pointer;border:none;}
   .chip.active{background:var(--yellow);}
 
@@ -161,6 +162,14 @@
   }
   .toast.show{opacity:1;}
   img.emoji{height:1em;width:1em;vertical-align:-0.15em;object-fit:contain;}
+  .imgwrap{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;position:relative;
+    background:#EFF3FA;display:flex;align-items:center;justify-content:center;margin:0 auto;}
+  .imgwrap .emo-fallback{font-size:1.8rem;position:absolute;z-index:0;}
+  .imgwrap img.realimg{width:100%;height:100%;object-fit:cover;position:relative;z-index:1;
+    opacity:0;transition:opacity .3s;}
+  .imgwrap img.realimg.loaded{opacity:1;}
+  .qbox .imgwrap{width:150px;height:150px;margin-bottom:6px;}
+  .qbox .imgwrap .emo-fallback{font-size:3rem;}
 
   .creator-wrap{padding:6px 16px 26px;}
   .creator-card{
@@ -216,25 +225,56 @@ const shapes = [
 ];
 const animals = [
  {en:"Cat",bn:"বিড়াল",emo:"🐱"},{en:"Dog",bn:"কুকুর",emo:"🐶"},{en:"Lion",bn:"সিংহ",emo:"🦁"},
- {en:"Tiger",bn:"বাघ",emo:"🐯"},{en:"Elephant",bn:"হাতি",emo:"🐘"},{en:"Monkey",bn:"বানর",emo:"🐒"}
+ {en:"Tiger",bn:"বাघ",emo:"🐯"},{en:"Elephant",bn:"হাতি",emo:"🐘"},{en:"Monkey",bn:"বানর",emo:"🐒"},
+ {en:"Horse",bn:"ঘোড়া",emo:"🐎"},{en:"Cow",bn:"গরু",emo:"🐄"},{en:"Sheep",bn:"ভেড়া",emo:"🐑"},
+ {en:"Pig",bn:"শূকর",emo:"🐖"},{en:"Deer",bn:"হরিণ",emo:"🦌"},{en:"Bear",bn:"ভালুক",emo:"🐻"},
+ {en:"Wolf",bn:"নেকড়ে",emo:"🐺"},{en:"Fox",bn:"শিয়াল",emo:"🦊"},{en:"Squirrel",bn:"কাঠবিড়ালি",emo:"🐿️"},
+ {en:"Kangaroo",bn:"ক্যাঙ্গারু",emo:"🦘"},{en:"Zebra",bn:"জেব্রা",emo:"🦓"},{en:"Giraffe",bn:"জিরাফ",emo:"🦒"},
+ {en:"Hippopotamus",bn:"জলহস্তী",emo:"🦛"},{en:"Rhinoceros",bn:"গণ্ডার",emo:"🦏"},{en:"Camel",bn:"উট",emo:"🐫"},
+ {en:"Panda",bn:"পান্ডা",emo:"🐼"},{en:"Koala",bn:"কোয়ালা",emo:"🐨"},{en:"Cheetah",bn:"চিতা",emo:"🐆"},
+ {en:"Leopard",bn:"চিতাবাঘ",emo:"🐆"},{en:"Rabbit",bn:"খরগোশ",emo:"🐰"}
 ];
 const birds = [
- {en:"Crow",bn:"কাক",emo:"🐦‍⬛"},{en:"Parrot",bn:"টিয়া",emo:"🦜"},{en:"Dove",bn:"ঘুঘু",emo:"🕊️"},{en:"Peacock",bn:"ময়ূর",emo:"🦚"}
+ {en:"Crow",bn:"কাক",emo:"🐦‍⬛"},{en:"Parrot",bn:"টিয়া",emo:"🦜"},{en:"Dove",bn:"ঘুঘু",emo:"🕊️"},{en:"Peacock",bn:"ময়ূর",emo:"🦚"},
+ {en:"Owl",bn:"পেঁচা",emo:"🦉"},{en:"Eagle",bn:"ঈগল",emo:"🦅"},{en:"Duck",bn:"হাঁস",emo:"🦆"},{en:"Swan",bn:"রাজহাঁস",emo:"🦢"},
+ {en:"Sparrow",bn:"চড়ুই",emo:"🐦"},{en:"Pigeon",bn:"পায়রা",emo:"🕊️"},{en:"Hen",bn:"মুরগি",emo:"🐔"},{en:"Rooster",bn:"মোরগ",emo:"🐓"},
+ {en:"Woodpecker",bn:"কাঠঠোকরা",emo:"🐦"},{en:"Kingfisher",bn:"মাছরাঙা",emo:"🐦"},{en:"Flamingo",bn:"ফ্লেমিঙ্গো",emo:"🦩"},{en:"Penguin",bn:"পেঙ্গুইন",emo:"🐧"},
+ {en:"Ostrich",bn:"উটপাখি",emo:"🦤"},{en:"Hummingbird",bn:"হামিংবার্ড",emo:"🐦"},{en:"Stork",bn:"সারস",emo:"🕊️"},{en:"Heron",bn:"বক",emo:"🐦"},
+ {en:"Cuckoo",bn:"কোকিল",emo:"🐦"},{en:"Vulture",bn:"শকুন",emo:"🦅"},{en:"Falcon",bn:"বাজপাখি",emo:"🦅"},{en:"Swallow",bn:"আবাবিল",emo:"🐦"}
 ];
 const fruits = [
  {en:"Apple",bn:"আপেল",emo:"🍎"},{en:"Mango",bn:"আম",emo:"🥭"},{en:"Banana",bn:"কলা",emo:"🍌"},
- {en:"Orange",bn:"কমলা",emo:"🍊"},{en:"Grapes",bn:"আঙুর",emo:"🍇"}
+ {en:"Orange",bn:"কমলা",emo:"🍊"},{en:"Grapes",bn:"আঙুর",emo:"🍇"},
+ {en:"Watermelon",bn:"তরমুজ",emo:"🍉"},{en:"Papaya",bn:"পেঁপে",emo:"🍈"},{en:"Pineapple",bn:"আনারস",emo:"🍍"},
+ {en:"Strawberry",bn:"স্ট্রবেরি",emo:"🍓"},{en:"Guava",bn:"পেয়ারা",emo:"🍈"},{en:"Pomegranate",bn:"ডালিম",emo:"🍎"},
+ {en:"Coconut",bn:"নারিকেল",emo:"🥥"},{en:"Lychee",bn:"লিচু",emo:"🍒"},{en:"Peach",bn:"পীচ",emo:"🍑"},
+ {en:"Pear",bn:"নাশপাতি",emo:"🍐"},{en:"Plum",bn:"বরই",emo:"🍇"},{en:"Fig",bn:"ডুমুর",emo:"🍈"},
+ {en:"Kiwi",bn:"কিউই",emo:"🥝"},{en:"Blueberry",bn:"ব্লুবেরি",emo:"🫐"},{en:"Cherry",bn:"চেরি",emo:"🍒"},
+ {en:"Jackfruit",bn:"কাঁঠাল",emo:"🍈"},{en:"Lemon",bn:"লেবু",emo:"🍋"},{en:"Custard apple",bn:"আতা",emo:"🍈"},
+ {en:"Dragon fruit",bn:"ড্রাগন ফল",emo:"🍈"},{en:"Avocado",bn:"অ্যাভোকাডো",emo:"🥑"}
 ];
 const vegetables = [
  {en:"Potato",bn:"আলু",emo:"🥔"},{en:"Tomato",bn:"টমেটো",emo:"🍅"},{en:"Carrot",bn:"গাজর",emo:"🥕"},{en:"Onion",bn:"পেঁয়াজ",emo:"🧅"}
 ];
 const bodyParts = [
  {en:"Head",bn:"মাথা",emo:"🧑‍🦱"},{en:"Eyes",bn:"চোখ",emo:"👀"},{en:"Nose",bn:"নাক",emo:"👃"},
- {en:"Mouth",bn:"মুখ",emo:"👄"},{en:"Hands",bn:"হাত",emo:"✋"},{en:"Legs",bn:"পা",emo:"🦵"}
+ {en:"Mouth",bn:"মুখ",emo:"👄"},{en:"Hands",bn:"হাত",emo:"✋"},{en:"Legs",bn:"পা",emo:"🦵"},
+ {en:"Ears",bn:"কান",emo:"👂"},{en:"Hair",bn:"চুল",emo:"💇"},{en:"Neck",bn:"ঘাড়",emo:"🧣"},
+ {en:"Shoulder",bn:"কাঁধ",emo:"🙆"},{en:"Arm",bn:"বাহু",emo:"💪"},{en:"Elbow",bn:"কনুই",emo:"💪"},
+ {en:"Wrist",bn:"কব্জি",emo:"✋"},{en:"Finger",bn:"আঙুল",emo:"☝️"},{en:"Chest",bn:"বুক",emo:"🫁"},
+ {en:"Stomach",bn:"পেট",emo:"🫃"},{en:"Back",bn:"পিঠ",emo:"🧍"},{en:"Knee",bn:"হাঁটু",emo:"🦵"},
+ {en:"Foot",bn:"পায়ের পাতা",emo:"🦶"},{en:"Toe",bn:"পায়ের আঙুল",emo:"🦶"},{en:"Skin",bn:"ত্বক",emo:"🤚"},
+ {en:"Teeth",bn:"দাঁত",emo:"🦷"},{en:"Tongue",bn:"জিভ",emo:"👅"},{en:"Eyebrow",bn:"ভ্রু",emo:"🤨"},
+ {en:"Chin",bn:"চিবুক",emo:"🧑"}
 ];
 const family = [
  {en:"Father",bn:"বাবা",emo:"👨"},{en:"Mother",bn:"মা",emo:"👩"},{en:"Brother",bn:"ভাই",emo:"👦"},
- {en:"Sister",bn:"বোন",emo:"👧"},{en:"Grandfather",bn:"দাদা",emo:"👴"},{en:"Grandmother",bn:"দাদি",emo:"👵"}
+ {en:"Sister",bn:"বোন",emo:"👧"},{en:"Grandfather",bn:"দাদা",emo:"👴"},{en:"Grandmother",bn:"দাদি",emo:"👵"},
+ {en:"Uncle",bn:"চাচা",emo:"👨"},{en:"Aunt",bn:"চাচী",emo:"👩"},{en:"Cousin",bn:"তুতো ভাইবোন",emo:"🧒"},
+ {en:"Nephew",bn:"ভাতিজা",emo:"👦"},{en:"Niece",bn:"ভাতিজি",emo:"👧"},{en:"Son",bn:"ছেলে",emo:"👦"},
+ {en:"Daughter",bn:"মেয়ে",emo:"👧"},{en:"Husband",bn:"স্বামী",emo:"🤵"},{en:"Wife",bn:"স্ত্রী",emo:"👰"},
+ {en:"Grandson",bn:"নাতি",emo:"👦"},{en:"Granddaughter",bn:"নাতনি",emo:"👧"},{en:"Father-in-law",bn:"শ্বশুর",emo:"👴"},
+ {en:"Mother-in-law",bn:"শাশুড়ি",emo:"👵"},{en:"Twins",bn:"জমজ",emo:"👦"}
 ];
 const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const daysBn = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
@@ -244,40 +284,84 @@ const opposites = [
  {a:"Big",ab:"বড়",b:"Small",bb:"ছোট",ea:"🐘",eb:"🐁"},
  {a:"Hot",ab:"গরম",b:"Cold",bb:"ঠান্ডা",ea:"🔥",eb:"❄️"},
  {a:"Up",ab:"উপর",b:"Down",bb:"নিচ",ea:"⬆️",eb:"⬇️"},
- {a:"Happy",ab:"খুশি",b:"Sad",bb:"দুঃখী",ea:"😃",eb:"😢"}
+ {a:"Happy",ab:"খুশি",b:"Sad",bb:"দুঃখী",ea:"😃",eb:"😢"},
+ {a:"Fast",ab:"দ্রুত",b:"Slow",bb:"ধীর",ea:"🏃",eb:"🐢"},
+ {a:"Long",ab:"লম্বা",b:"Short",bb:"খাটো",ea:"📏",eb:"✏️"},
+ {a:"Heavy",ab:"ভারী",b:"Light",bb:"হালকা",ea:"🏋️",eb:"🪶"},
+ {a:"Full",ab:"পূর্ণ",b:"Empty",bb:"খালি",ea:"🍶",eb:"🫙"},
+ {a:"Open",ab:"খোলা",b:"Closed",bb:"বন্ধ",ea:"🚪",eb:"🔒"},
+ {a:"Wet",ab:"ভেজা",b:"Dry",bb:"শুকনো",ea:"💧",eb:"☀️"},
+ {a:"Clean",ab:"পরিষ্কার",b:"Dirty",bb:"নোংরা",ea:"🧼",eb:"🟤"},
+ {a:"Old",ab:"পুরনো",b:"New",bb:"নতুন",ea:"👴",eb:"✨"},
+ {a:"Near",ab:"কাছে",b:"Far",bb:"দূরে",ea:"📍",eb:"🗺️"},
+ {a:"Loud",ab:"জোরে",b:"Quiet",bb:"শান্ত",ea:"📢",eb:"🤫"}
 ];
 const actions = [
  {en:"Eat",bn:"খাওয়া",emo:"🍽️"},{en:"Run",bn:"দৌড়ানো",emo:"🏃"},{en:"Walk",bn:"হাঁটা",emo:"🚶"},
- {en:"Jump",bn:"লাফ দেওয়া",emo:"🤸"},{en:"Read",bn:"পড়া",emo:"📖"},{en:"Write",bn:"লেখা",emo:"✍️"}
+ {en:"Jump",bn:"লাফ দেওয়া",emo:"🤸"},{en:"Read",bn:"পড়া",emo:"📖"},{en:"Write",bn:"লেখা",emo:"✍️"},
+ {en:"Sleep",bn:"ঘুমানো",emo:"😴"},{en:"Drink",bn:"পান করা",emo:"🥤"},{en:"Sing",bn:"গান গাওয়া",emo:"🎤"},
+ {en:"Dance",bn:"নাচা",emo:"💃"},{en:"Swim",bn:"সাঁতার কাটা",emo:"🏊"},{en:"Cook",bn:"রান্না করা",emo:"🍳"},
+ {en:"Draw",bn:"আঁকা",emo:"🎨"},{en:"Paint",bn:"রং করা",emo:"🖌️"},{en:"Play",bn:"খেলা",emo:"🧸"},
+ {en:"Laugh",bn:"হাসা",emo:"😄"},{en:"Cry",bn:"কাঁদা",emo:"😢"},{en:"Talk",bn:"কথা বলা",emo:"🗣️"},
+ {en:"Listen",bn:"শোনা",emo:"👂"},{en:"Clean",bn:"পরিষ্কার করা",emo:"🧽"},{en:"Climb",bn:"উপরে ওঠা",emo:"🧗"}
 ];
 const sentences = [
  {en:"I am a boy.",bn:"আমি একটি ছেলে।"},{en:"I am a girl.",bn:"আমি একটি মেয়ে।"},
- {en:"This is a cat.",bn:"এটি একটি বিড়াল।"},{en:"It is a ball.",bn:"এটি একটি বল।"}
+ {en:"This is a cat.",bn:"এটি একটি বিড়াল।"},{en:"It is a ball.",bn:"এটি একটি বল।"},
+ {en:"I am happy.",bn:"আমি খুশি।"},{en:"I am sad.",bn:"আমি দুঃখিত।"},
+ {en:"This is my book.",bn:"এটি আমার বই।"},{en:"This is my pen.",bn:"এটি আমার কলম।"},
+ {en:"I like apples.",bn:"আমি আপেল পছন্দ করি।"},{en:"I like mangoes.",bn:"আমি আম পছন্দ করি।"},
+ {en:"I can run.",bn:"আমি দৌড়াতে পারি।"},{en:"I can swim.",bn:"আমি সাঁতার কাটতে পারি।"},
+ {en:"I can sing.",bn:"আমি গান গাইতে পারি।"},{en:"I can dance.",bn:"আমি নাচতে পারি।"},
+ {en:"I have a dog.",bn:"আমার একটি কুকুর আছে।"},{en:"I have a cat.",bn:"আমার একটি বিড়াল আছে।"},
+ {en:"My name is Rafi.",bn:"আমার নাম রাফি।"},{en:"What is your name?",bn:"তোমার নাম কী?"},
+ {en:"How are you?",bn:"তুমি কেমন আছো?"},{en:"I am fine.",bn:"আমি ভালো আছি।"},
+ {en:"Good morning.",bn:"শুভ সকাল।"},{en:"Good night.",bn:"শুভ রাত্রি।"},
+ {en:"Thank you.",bn:"ধন্যবাদ।"},{en:"You are welcome.",bn:"স্বাগতম।"},
+ {en:"Please sit down.",bn:"দয়া করে বসো।"},{en:"Stand up, please.",bn:"দয়া করে দাঁড়াও।"},
+ {en:"Open the door.",bn:"দরজা খোলো।"},{en:"Close the window.",bn:"জানালা বন্ধ করো।"},
+ {en:"The sun is bright.",bn:"সূর্য উজ্জ্বল।"},{en:"The sky is blue.",bn:"আকাশ নীল।"},
+ {en:"The grass is green.",bn:"ঘাস সবুজ।"},{en:"It is raining today.",bn:"আজ বৃষ্টি হচ্ছে।"},
+ {en:"The weather is cold.",bn:"আবহাওয়া ঠান্ডা।"},{en:"I go to school.",bn:"আমি স্কুলে যাই।"},
+ {en:"My school is big.",bn:"আমার স্কুল বড়।"},{en:"My teacher is kind.",bn:"আমার শিক্ষক দয়ালু।"},
+ {en:"I love my family.",bn:"আমি আমার পরিবারকে ভালোবাসি।"},{en:"My mother cooks food.",bn:"আমার মা রান্না করেন।"},
+ {en:"My father goes to work.",bn:"আমার বাবা কাজে যান।"},{en:"This is my brother.",bn:"এটি আমার ভাই।"},
+ {en:"This is my sister.",bn:"এটি আমার বোন।"},{en:"The bird can fly.",bn:"পাখি উড়তে পারে।"},
+ {en:"The fish can swim.",bn:"মাছ সাঁতার কাটতে পারে।"},{en:"I brush my teeth.",bn:"আমি দাঁত মাজি।"},
+ {en:"I wash my hands.",bn:"আমি হাত ধুই।"},{en:"I eat breakfast.",bn:"আমি সকালের নাস্তা করি।"},
+ {en:"I drink milk.",bn:"আমি দুধ পান করি।"},{en:"I read a book.",bn:"আমি একটি বই পড়ি।"},
+ {en:"I write my name.",bn:"আমি আমার নাম লিখি।"},{en:"I am a good student.",bn:"আমি একজন ভালো ছাত্র।"}
 ];
 const rhymes = [
  {title:"ABC Song", text:"A B C D E F G\nH I J K L M N O P\nQ R S\nT U V\nW X\nY and Z\nNow I know my A B Cs\nNext time won't you sing with me?"},
  {title:"Twinkle Twinkle Little Star", text:"Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.\nTwinkle, twinkle, little star,\nHow I wonder what you are!"},
  {title:"Baa Baa Black Sheep", text:"Baa, baa, black sheep,\nHave you any wool?\nYes sir, yes sir,\nThree bags full.\nOne for the master,\nOne for the dame,\nAnd one for the little boy\nWho lives down the lane."},
- {title:"Johny Johny Yes Papa", text:"Johny Johny, Yes Papa,\nEating sugar? No Papa,\nTelling lies? No Papa,\nOpen your mouth, Ha Ha Ha!"}
+ {title:"Johny Johny Yes Papa", text:"Johny Johny, Yes Papa,\nEating sugar? No Papa,\nTelling lies? No Papa,\nOpen your mouth, Ha Ha Ha!"},
+ {title:"Humpty Dumpty", text:"Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king's horses and all the king's men\nCouldn't put Humpty together again."},
+ {title:"Jack and Jill", text:"Jack and Jill went up the hill\nTo fetch a pail of water.\nJack fell down and broke his crown,\nAnd Jill came tumbling after."},
+ {title:"Hickory Dickory Dock", text:"Hickory dickory dock,\nThe mouse ran up the clock.\nThe clock struck one,\nThe mouse ran down,\nHickory dickory dock."},
+ {title:"Row Row Row Your Boat", text:"Row, row, row your boat,\nGently down the stream.\nMerrily, merrily, merrily, merrily,\nLife is but a dream."},
+ {title:"Rain Rain Go Away", text:"Rain, rain, go away,\nCome again another day.\nLittle children want to play,\nRain, rain, go away."},
+ {title:"Little Miss Muffet", text:"Little Miss Muffet sat on a tuffet,\nEating her curds and whey.\nAlong came a spider,\nWho sat down beside her\nAnd frightened Miss Muffet away."}
 ];
 
 const chapters = [
  {id:1,title:"English Alphabet",bn:"ইংরেজি বর্ণমালা",type:"alphabet"},
  {id:2,title:"Phonics",bn:"ধ্বনি পরিচিতি",type:"phonics"},
- {id:3,title:"Alphabet Words",bn:"বর্ণ দিয়ে শব্দ",type:"words",data:alphaWords},
+ {id:3,title:"Alphabet Words",bn:"বর্ণ দিয়ে শব্দ",type:"words",data:alphaWords,quizCount:15},
  {id:4,title:"Tracing & Handwriting",bn:"লেখা অনুশীলন",type:"tracing"},
  {id:5,title:"Numbers",bn:"সংখ্যা",type:"numbers"},
  {id:6,title:"Colours",bn:"রং",type:"words",data:colours},
  {id:7,title:"Shapes",bn:"আকার",type:"words",data:shapes},
- {id:8,title:"Animals",bn:"প্রাণী",type:"words",data:animals},
- {id:9,title:"Birds",bn:"পাখি",type:"words",data:birds},
- {id:10,title:"Fruits",bn:"ফল",type:"words",data:fruits},
+ {id:8,title:"Animals",bn:"প্রাণী",type:"words",data:animals,realistic:true,quizCount:12},
+ {id:9,title:"Birds",bn:"পাখি",type:"words",data:birds,realistic:true,quizCount:12},
+ {id:10,title:"Fruits",bn:"ফল",type:"words",data:fruits,realistic:true,quizCount:12},
  {id:11,title:"Vegetables",bn:"সবজি",type:"words",data:vegetables},
- {id:12,title:"Body Parts",bn:"শরীরের অঙ্গ",type:"words",data:bodyParts},
- {id:13,title:"Family Members",bn:"পরিবার",type:"words",data:family},
+ {id:12,title:"Body Parts",bn:"শরীরের অঙ্গ",type:"words",data:bodyParts,realistic:true,quizCount:12},
+ {id:13,title:"Family Members",bn:"পরিবার",type:"words",data:family,realistic:true,quizCount:12},
  {id:14,title:"Days & Months",bn:"বার ও মাস",type:"daysmonths"},
  {id:15,title:"Opposite Words",bn:"বিপরীত শব্দ",type:"opposites"},
- {id:16,title:"Action Words",bn:"কাজের শব্দ",type:"words",data:actions},
+ {id:16,title:"Action Words",bn:"কাজের শব্দ",type:"words",data:actions,realistic:true,quizCount:12},
  {id:17,title:"Simple Sentences",bn:"সহজ বাক্য",type:"sentences"},
  {id:18,title:"Rhymes",bn:"ছড়া",type:"rhymes"},
  {id:19,title:"Fun Games",bn:"খেলা",type:"games"},
@@ -296,6 +380,34 @@ function emojiFy(node){
       twemoji.parse(node, {folder:'svg', ext:'.svg', base: TWEMOJI_BASE});
     }catch(e){}
   }
+}
+
+/* ================= REALISTIC PHOTOS (Animals/Birds/Fruits) ================= */
+/* Uses Wikipedia's public REST summary API to fetch a real photo for a word.
+   Results are cached so each word is only looked up once per session. */
+const realImgCache = {};
+async function getRealImage(term){
+  if(realImgCache[term]!==undefined) return realImgCache[term];
+  try{
+    const res = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(term));
+    if(!res.ok) throw new Error('lookup failed');
+    const data = await res.json();
+    const src = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || null;
+    realImgCache[term] = src;
+    return src;
+  }catch(e){
+    realImgCache[term] = null;
+    return null;
+  }
+}
+function loadRealImages(container){
+  (container || document).querySelectorAll('img.realimg').forEach(img=>{
+    const term = img.dataset.term;
+    if(!term) return;
+    getRealImage(term).then(src=>{
+      if(src){ img.src = src; img.classList.add('loaded'); }
+    });
+  });
 }
 
 /* ================= STATE ================= */
@@ -455,9 +567,32 @@ function renderAlphabetChapter(ch){
 function renderPhonicsChapter(ch){
   const vowelPairs = [
     {short:"cat", long:"cake"}, {short:"pet", long:"Pete"}, {short:"bit", long:"bike"},
-    {short:"hop", long:"hope"}, {short:"cub", long:"cube"}
+    {short:"hop", long:"hope"}, {short:"cub", long:"cube"},
+    {short:"kit", long:"kite"}, {short:"rid", long:"ride"}, {short:"rip", long:"ripe"},
+    {short:"tap", long:"tape"}, {short:"mad", long:"made"}, {short:"fin", long:"fine"},
+    {short:"not", long:"note"}, {short:"rob", long:"robe"}, {short:"tub", long:"tube"},
+    {short:"win", long:"wine"}
   ];
-  const blend = [{parts:["c","a","t"], word:"cat", emo:"🐱"},{parts:["d","o","g"], word:"dog", emo:"🐶"},{parts:["s","u","n"], word:"sun", emo:"☀️"}];
+  const blend = [
+    {parts:["c","a","t"], word:"cat", emo:"🐱"},{parts:["d","o","g"], word:"dog", emo:"🐶"},{parts:["s","u","n"], word:"sun", emo:"☀️"},
+    {parts:["b","a","t"], word:"bat", emo:"🦇"},{parts:["b","e","d"], word:"bed", emo:"🛏️"},{parts:["b","a","g"], word:"bag", emo:"🎒"},
+    {parts:["b","o","x"], word:"box", emo:"📦"},{parts:["b","u","s"], word:"bus", emo:"🚌"},{parts:["b","u","g"], word:"bug", emo:"🐛"},
+    {parts:["c","a","n"], word:"can", emo:"🥫"},{parts:["c","a","p"], word:"cap", emo:"🧢"},{parts:["c","a","r"], word:"car", emo:"🚗"},
+    {parts:["c","o","w"], word:"cow", emo:"🐄"},{parts:["c","u","p"], word:"cup", emo:"🥤"},{parts:["e","g","g"], word:"egg", emo:"🥚"},
+    {parts:["f","a","n"], word:"fan", emo:"🪭"},{parts:["f","o","x"], word:"fox", emo:"🦊"},{parts:["g","a","s"], word:"gas", emo:"⛽"},
+    {parts:["h","a","t"], word:"hat", emo:"🎩"},{parts:["h","e","n"], word:"hen", emo:"🐔"},{parts:["h","o","t"], word:"hot", emo:"🔥"},
+    {parts:["j","a","m"], word:"jam", emo:"🍯"},{parts:["j","a","r"], word:"jar", emo:"🫙"},{parts:["j","e","t"], word:"jet", emo:"✈️"},
+    {parts:["k","e","y"], word:"key", emo:"🔑"},{parts:["k","i","d"], word:"kid", emo:"🧒"},{parts:["l","e","g"], word:"leg", emo:"🦵"},
+    {parts:["l","i","p"], word:"lip", emo:"👄"},{parts:["l","o","g"], word:"log", emo:"🪵"},{parts:["m","a","p"], word:"map", emo:"🗺️"},
+    {parts:["m","a","t"], word:"mat", emo:"🧘"},{parts:["m","o","p"], word:"mop", emo:"🧹"},{parts:["m","u","g"], word:"mug", emo:"☕"},
+    {parts:["n","e","t"], word:"net", emo:"🥅"},{parts:["o","w","l"], word:"owl", emo:"🦉"},{parts:["p","a","n"], word:"pan", emo:"🍳"},
+    {parts:["p","e","n"], word:"pen", emo:"🖊️"},{parts:["p","i","g"], word:"pig", emo:"🐷"},{parts:["p","i","n"], word:"pin", emo:"📌"},
+    {parts:["p","o","t"], word:"pot", emo:"🍲"},{parts:["r","a","t"], word:"rat", emo:"🐀"},{parts:["r","e","d"], word:"red", emo:"🔴"},
+    {parts:["r","u","g"], word:"rug", emo:"🟫"},{parts:["s","a","w"], word:"saw", emo:"🪚"},{parts:["s","i","x"], word:"six", emo:"6️⃣"},
+    {parts:["t","a","p"], word:"tap", emo:"🚰"},{parts:["t","e","n"], word:"ten", emo:"🔟"},{parts:["t","i","n"], word:"tin", emo:"🥫"},
+    {parts:["t","o","p"], word:"top", emo:"🔝"},{parts:["v","a","n"], word:"van", emo:"🚐"},{parts:["w","e","b"], word:"web", emo:"🕸️"},
+    {parts:["z","i","p"], word:"zip", emo:"🤐"},{parts:["z","o","o"], word:"zoo", emo:"🦁"}
+  ];
   const letterRow = alphabet.map(l=>`<div class="letter-tile" data-l="${l.small}">${l.cap}<small>sound</small></div>`).join('');
   chapterShell(ch, `
     <div class="sectitle">Letter Sounds A–Z</div>
@@ -474,17 +609,23 @@ function renderPhonicsChapter(ch){
       </div>`).join('')}
 
     <div class="sectitle">Blending Sounds</div>
-    <div class="hint bn">অক্ষরগুলো জুড়ে শব্দ তৈরি করো</div>
-    ${blend.map(b=>`
-      <div class="qbox" style="margin-bottom:10px;">
-        <div style="font-size:1.6rem;">${b.parts.join(' - ')} <button class="chip" data-blend="${b.parts.join(' ')}">▶️</button></div>
-        <div style="margin-top:6px;">➡️ <b>${b.word}</b> ${b.emo} <button class="chip" data-w="${b.word}">🔊</button></div>
-      </div>`).join('')}
+    <div class="hint bn">অক্ষরগুলো জুড়ে শব্দ তৈরি করো — কার্ডে ক্লিক করে শোনো</div>
+    <div class="grid">
+      ${blend.map(b=>`
+        <div class="wcard" data-blend="${b.parts.join(' ')}" data-word="${b.word}">
+          <div class="emo">${b.emo}</div>
+          <div class="en" style="font-size:0.85rem;">${b.parts.join('-')}</div>
+          <div class="bnw">→ ${b.word}</div>
+        </div>`).join('')}
+    </div>
     <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
   `);
   app.querySelectorAll('.letter-tile').forEach(t=>t.addEventListener('click', ()=>speak(t.dataset.l)));
   app.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click', ()=>speak(b.dataset.w)));
-  app.querySelectorAll('[data-blend]').forEach(b=>b.addEventListener('click', ()=>speak(b.dataset.blend.split(' ').join('... '))));
+  app.querySelectorAll('[data-blend]').forEach(b=>b.addEventListener('click', ()=>{
+    speak(b.dataset.blend.split(' ').join('... '));
+    setTimeout(()=>speak(b.dataset.word), 1200);
+  }));
   document.getElementById('finishBtn').addEventListener('click', ()=>{
     completeChapter(ch.id, 3); showToast('দারুণ! ⭐⭐⭐ পেলে!'); route={view:'home'}; render();
   });
@@ -492,7 +633,15 @@ function renderPhonicsChapter(ch){
 
 /* ---------- generic WORDS chapter ---------- */
 function renderWordsChapter(ch){
-  const cards = ch.data.map((w,i)=>`
+  const cards = ch.data.map((w,i)=> ch.realistic ? `
+    <div class="wcard" data-idx="${i}">
+      <div class="imgwrap">
+        <span class="emo-fallback">${w.emo}</span>
+        <img class="realimg" data-term="${w.en}" alt="${w.en}">
+      </div>
+      <div class="en">${w.en}</div>
+      <div class="bnw bn">${w.bn}</div>
+    </div>` : `
     <div class="wcard" data-idx="${i}">
       <div class="emo">${w.emo}</div>
       <div class="en">${w.en}</div>
@@ -507,13 +656,14 @@ function renderWordsChapter(ch){
   app.querySelectorAll('.wcard').forEach(c=>{
     c.addEventListener('click', ()=>speak(ch.data[c.dataset.idx].en));
   });
-  document.getElementById('quizBtn').addEventListener('click', ()=>runMiniQuiz(ch, ch.data));
+  if(ch.realistic) loadRealImages(app);
+  document.getElementById('quizBtn').addEventListener('click', ()=>runMiniQuiz(ch, ch.data, ch.quizCount || 5));
 }
 
-/* mini quiz used by several chapters: shows emoji, pick correct EN word among 3 */
-function runMiniQuiz(ch, data){
+/* mini quiz used by several chapters: shows emoji (or a realistic photo), pick correct EN word among 3 */
+function runMiniQuiz(ch, data, count){
   let qIndex = 0, score = 0;
-  const qCount = Math.min(5, data.length);
+  const qCount = Math.min(count || 5, data.length);
   const shuffled = [...data].sort(()=>Math.random()-0.5).slice(0,qCount);
 
   function showQ(){
@@ -525,14 +675,18 @@ function runMiniQuiz(ch, data){
       if(!opts.find(o=>o.en===cand.en)) opts.push(cand);
     }
     opts.sort(()=>Math.random()-0.5);
+    const mediaHtml = ch.realistic
+      ? `<div class="imgwrap"><span class="emo-fallback">${correct.emo}</span><img class="realimg" data-term="${correct.en}" alt="${correct.en}"></div>`
+      : `<div class="qemoji">${correct.emo}</div>`;
     chapterShell(ch, `
       <div class="progressbar"><div style="width:${(qIndex/qCount)*100}%"></div></div>
       <div class="qbox">
-        <div class="qemoji">${correct.emo}</div>
+        ${mediaHtml}
         <div class="bn hint">এই ছবিটির ইংরেজি নাম কোনটি?</div>
         ${opts.map(o=>`<button class="qopt" data-en="${o.en}">${o.en}</button>`).join('')}
       </div>
     `);
+    if(ch.realistic) loadRealImages(app);
     app.querySelectorAll('.qopt').forEach(b=>{
       b.addEventListener('click', ()=>{
         const isCorrect = b.dataset.en===correct.en;
@@ -577,7 +731,8 @@ function renderTracingChapter(ch){
   `);
   const picker = document.getElementById('letterPicker');
   let current = 'A';
-  ['A','B','C','D','E','a','b','c','d','e'].forEach(l=>{
+  const allLetters = alphabet.flatMap(l=>[l.cap, l.small]);
+  allLetters.forEach(l=>{
     const b=document.createElement('button');
     b.className='chip'+(l===current?' active':'');
     b.textContent=l; b.dataset.l=l;
@@ -683,13 +838,22 @@ function renderOppositesChapter(ch){
     <div class="hint bn">জোড়া শব্দে ক্লিক করে শোনো</div>
     ${opposites.map(o=>`
       <div class="qbox" style="margin-bottom:10px;display:flex;justify-content:space-around;align-items:center;">
-        <div data-en="${o.a}" style="cursor:pointer;"><div style="font-size:2rem;">${o.ea}</div><b>${o.a}</b><div class="bn" style="font-size:0.8rem;">${o.ab}</div></div>
+        <div data-en="${o.a}" style="cursor:pointer;">
+          <div class="imgwrap" style="width:64px;height:64px;margin:0 auto 4px;"><span class="emo-fallback">${o.ea}</span><img class="realimg" data-term="${o.a}" alt="${o.a}"></div>
+          <b>${o.a}</b><div class="bn" style="font-size:0.8rem;">${o.ab}</div>
+        </div>
         <div class="bn" style="font-size:0.85rem;">↔️</div>
-        <div data-en="${o.b}" style="cursor:pointer;"><div style="font-size:2rem;">${o.eb}</div><b>${o.b}</b><div class="bn" style="font-size:0.8rem;">${o.bb}</div></div>
+        <div data-en="${o.b}" style="cursor:pointer;">
+          <div class="imgwrap" style="width:64px;height:64px;margin:0 auto 4px;"><span class="emo-fallback">${o.eb}</span><img class="realimg" data-term="${o.b}" alt="${o.b}"></div>
+          <b>${o.b}</b><div class="bn" style="font-size:0.8rem;">${o.bb}</div>
+        </div>
       </div>`).join('')}
+    <button class="bigbtn" id="quizBtn">📝 মিনি কুইজ দাও</button>
     <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
   `);
+  loadRealImages(app);
   app.querySelectorAll('[data-en]').forEach(el=>el.addEventListener('click', ()=>speak(el.dataset.en)));
+  document.getElementById('quizBtn').addEventListener('click', ()=>runGenericQuiz(ch, 10, genOppositeMatch));
   document.getElementById('finishBtn').addEventListener('click', ()=>{
     completeChapter(ch.id, 3); showToast('দারুণ! ⭐⭐⭐'); route={view:'home'}; render();
   });
@@ -698,16 +862,23 @@ function renderOppositesChapter(ch){
 /* ---------- 17. SENTENCES ---------- */
 function renderSentencesChapter(ch){
   chapterShell(ch, `
-    <div class="sectitle">Simple Sentences</div>
-    <div class="hint bn">বাক্যে ক্লিক করে পুরো বাক্যটি শোনো</div>
-    ${sentences.map(s=>`
-      <div class="qbox" style="margin-bottom:10px;" data-en="${s.en}">
-        <div style="font-size:1.15rem;font-weight:700;">${s.en}</div>
+    <div class="sectitle">🤖 AI শিক্ষক – Simple Sentences</div>
+    <div class="hint bn">বাক্যে ক্লিক করো — আগে ইংরেজি, তারপর সুন্দরভাবে বাংলা উচ্চারণ শুনবে</div>
+    ${sentences.map((s,i)=>`
+      <div class="qbox" style="margin-bottom:10px;" data-idx="${i}">
+        <div style="font-size:1.1rem;font-weight:700;">${s.en}</div>
         <div class="bn" style="color:#6b7690;margin-top:4px;">${s.bn}</div>
+        <div class="bn" style="font-size:0.72rem;color:#3FA9E0;margin-top:6px;">🔊 ট্যাপ করে শোনো (En + বাং)</div>
       </div>`).join('')}
     <button class="bigbtn green" id="finishBtn">✅ Chapter শেষ করো</button>
   `);
-  app.querySelectorAll('[data-en]').forEach(el=>el.addEventListener('click', ()=>speak(el.dataset.en)));
+  app.querySelectorAll('[data-idx]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const s = sentences[el.dataset.idx];
+      speak(s.en, 'en-US');
+      setTimeout(()=>speak(s.bn, 'bn-BD'), Math.max(1500, s.en.length*95));
+    });
+  });
   document.getElementById('finishBtn').addEventListener('click', ()=>{
     completeChapter(ch.id, 3); showToast('সাবাশ! ⭐⭐⭐'); route={view:'home'}; render();
   });
@@ -735,18 +906,330 @@ function renderRhymesChapter(ch){
 }
 
 /* ---------- 19. GAMES ---------- */
+/* ================= GENERIC MCQ GAME ENGINE ================= */
+/* Reused by True/False, Odd One Out, Listen & Choose, Colour Match, Shape Hunt,
+   Family Photo Match, Body Part Match, Day After, Opposite Match, Number Match,
+   Counting Game. genQuestion() returns {media, hint, options:[{label,correct}], onShow, onAnswer} */
+function runGenericQuiz(ch, qCount, genQuestion){
+  let qIndex = 0, score = 0;
+  function showQ(){
+    if(qIndex>=qCount) return showResult();
+    const q = genQuestion();
+    chapterShell(ch, `
+      <div class="progressbar"><div style="width:${(qIndex/qCount)*100}%"></div></div>
+      <div class="qbox">
+        ${q.media || ''}
+        <div class="bn hint">${q.hint || ''}</div>
+        ${q.options.map(o=>`<button class="qopt" data-correct="${o.correct}">${o.label}</button>`).join('')}
+      </div>
+    `);
+    loadRealImages(app);
+    if(q.onShow) q.onShow();
+    const replayBtn = document.getElementById('replayBtnQ');
+    if(replayBtn && q.onShow) replayBtn.addEventListener('click', q.onShow);
+    app.querySelectorAll('.qopt').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const isCorrect = b.dataset.correct==='true';
+        app.querySelectorAll('.qopt').forEach(x=>{
+          if(x.dataset.correct==='true') x.classList.add('correct');
+          else if(x===b) x.classList.add('wrong');
+          x.style.pointerEvents='none';
+        });
+        if(isCorrect) score++;
+        if(q.onAnswer) q.onAnswer();
+        setTimeout(()=>{ qIndex++; showQ(); }, 900);
+      });
+    });
+  }
+  function showResult(){
+    const stars = score>=qCount ? 3 : score>=Math.ceil(qCount*0.6) ? 2 : 1;
+    completeChapter(ch.id, stars);
+    chapterShell(ch, `
+      <div class="qbox">
+        <div class="disp" style="font-size:1.3rem;">তুমি পেয়েছো ${score}/${qCount}</div>
+        <div style="font-size:2rem;margin:10px 0;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+        <button class="bigbtn green" id="homeBtn">🏠 হোমে ফিরে যাও</button>
+      </div>
+    `);
+    document.getElementById('homeBtn').addEventListener('click', ()=>{route={view:'home'};render();});
+  }
+  showQ();
+}
+
+const trueFalseFacts = [
+ {text:"A cat says Meow.", bn:"একটি বিড়াল Meow বলে।", answer:true},
+ {text:"A cow can fly.", bn:"একটি গরু উড়তে পারে।", answer:false},
+ {text:"The sun is hot.", bn:"সূর্য গরম।", answer:true},
+ {text:"Fish live in water.", bn:"মাছ পানিতে থাকে।", answer:true},
+ {text:"A dog can swim.", bn:"একটি কুকুর সাঁতার কাটতে পারে।", answer:true},
+ {text:"Ice is hot.", bn:"বরফ গরম।", answer:false},
+ {text:"Birds can fly.", bn:"পাখি উড়তে পারে।", answer:true},
+ {text:"A banana is blue.", bn:"একটি কলা নীল।", answer:false},
+ {text:"The sky is green.", bn:"আকাশ সবুজ।", answer:false},
+ {text:"An elephant is big.", bn:"একটি হাতি বড়।", answer:true},
+ {text:"A snake has legs.", bn:"একটি সাপের পা আছে।", answer:false},
+ {text:"Grass is green.", bn:"ঘাস সবুজ।", answer:true}
+];
+function genTrueFalse(){
+  const f = trueFalseFacts[Math.floor(Math.random()*trueFalseFacts.length)];
+  return {
+    media: `<div class="qemoji">❓</div><div style="font-size:1.15rem;font-weight:700;margin:6px 0;">${f.text}</div><div class="bn" style="color:#6b7690;">${f.bn}</div>`,
+    hint: "সত্যি নাকি মিথ্যা?",
+    options: [
+      {label:"✅ True (সত্যি)", correct: f.answer===true},
+      {label:"❌ False (মিথ্যা)", correct: f.answer===false}
+    ],
+    onAnswer: ()=>speak(f.text)
+  };
+}
+
+function genOddOneOut(){
+  const cats = [animals, fruits, colours, shapes];
+  const mainIdx = Math.floor(Math.random()*cats.length);
+  let otherIdx = Math.floor(Math.random()*cats.length);
+  while(otherIdx===mainIdx) otherIdx = Math.floor(Math.random()*cats.length);
+  const picks = [...cats[mainIdx]].sort(()=>Math.random()-0.5).slice(0,3);
+  const odd = cats[otherIdx][Math.floor(Math.random()*cats[otherIdx].length)];
+  const shown = [...picks, odd].sort(()=>Math.random()-0.5);
+  return {
+    media: `<div class="grid two" style="margin:10px 0;">${shown.map(o=>`<div class="wcard"><div class="emo">${o.emo}</div><div class="en" style="font-size:0.85rem;">${o.en}</div></div>`).join('')}</div>`,
+    hint: "কোনটি আলাদা দলের?",
+    options: shown.map(o=>({label:o.en, correct:o.en===odd.en})),
+    onAnswer: ()=>speak(odd.en)
+  };
+}
+
+function genListenChoose(){
+  const pool = [...animals, ...birds, ...fruits];
+  const correct = pool[Math.floor(Math.random()*pool.length)];
+  let opts=[correct];
+  while(opts.length<3){ const c=pool[Math.floor(Math.random()*pool.length)]; if(!opts.find(o=>o.en===c.en)) opts.push(c); }
+  opts.sort(()=>Math.random()-0.5);
+  return {
+    media: `<div class="qemoji">👂</div><button class="chip" id="replayBtnQ">🔊 আবার শুনো</button>`,
+    hint: "শব্দটি শুনে সঠিক ছবি বাছাই করো",
+    options: opts.map(o=>({
+      label:`<div class="imgwrap" style="width:70px;height:70px;margin:0 auto 4px;"><span class="emo-fallback">${o.emo}</span><img class="realimg" data-term="${o.en}" alt="${o.en}"></div>`,
+      correct:o.en===correct.en
+    })),
+    onShow: ()=>speak(correct.en)
+  };
+}
+
+function genColourMatch(){
+  const correct = colours[Math.floor(Math.random()*colours.length)];
+  let opts=[correct];
+  while(opts.length<3){ const c=colours[Math.floor(Math.random()*colours.length)]; if(!opts.find(o=>o.en===c.en)) opts.push(c); }
+  opts.sort(()=>Math.random()-0.5);
+  return {
+    media:`<div class="qemoji">${correct.emo}</div>`,
+    hint:"এই রঙের নাম কী?",
+    options: opts.map(o=>({label:o.en, correct:o.en===correct.en})),
+    onAnswer: ()=>speak(correct.en)
+  };
+}
+
+function genShapeHunt(){
+  const correct = shapes[Math.floor(Math.random()*shapes.length)];
+  let opts=[correct];
+  while(opts.length<3){ const c=shapes[Math.floor(Math.random()*shapes.length)]; if(!opts.find(o=>o.en===c.en)) opts.push(c); }
+  opts.sort(()=>Math.random()-0.5);
+  return {
+    media:`<div class="qemoji">${correct.emo}</div>`,
+    hint:"এই আকৃতির নাম কী?",
+    options: opts.map(o=>({label:o.en, correct:o.en===correct.en})),
+    onAnswer: ()=>speak(correct.en)
+  };
+}
+
+function genFamilyMatch(){
+  const correct = family[Math.floor(Math.random()*family.length)];
+  let opts=[correct];
+  while(opts.length<3){ const c=family[Math.floor(Math.random()*family.length)]; if(!opts.find(o=>o.en===c.en)) opts.push(c); }
+  opts.sort(()=>Math.random()-0.5);
+  return {
+    media:`<div class="disp" style="font-size:1.3rem;">${correct.en}</div><button class="chip" id="replayBtnQ" style="margin-top:6px;">🔊 আবার শুনো</button>`,
+    hint:"সঠিক ছবি বাছাই করো",
+    options: opts.map(o=>({
+      label:`<div class="imgwrap" style="width:70px;height:70px;margin:0 auto 4px;"><span class="emo-fallback">${o.emo}</span><img class="realimg" data-term="${o.en}" alt="${o.en}"></div>`,
+      correct:o.en===correct.en
+    })),
+    onShow: ()=>speak(correct.en)
+  };
+}
+
+function genBodyMatch(){
+  const correct = bodyParts[Math.floor(Math.random()*bodyParts.length)];
+  let opts=[correct];
+  while(opts.length<3){ const c=bodyParts[Math.floor(Math.random()*bodyParts.length)]; if(!opts.find(o=>o.en===c.en)) opts.push(c); }
+  opts.sort(()=>Math.random()-0.5);
+  return {
+    media:`<div class="disp" style="font-size:1.3rem;">${correct.en}</div><button class="chip" id="replayBtnQ" style="margin-top:6px;">🔊 আবার শুনো</button>`,
+    hint:"সঠিক ছবি বাছাই করো",
+    options: opts.map(o=>({
+      label:`<div class="imgwrap" style="width:70px;height:70px;margin:0 auto 4px;"><span class="emo-fallback">${o.emo}</span><img class="realimg" data-term="${o.en}" alt="${o.en}"></div>`,
+      correct:o.en===correct.en
+    })),
+    onShow: ()=>speak(correct.en)
+  };
+}
+
+function genDayAfter(){
+  const i = Math.floor(Math.random()*7);
+  const correctIdx = (i+1)%7;
+  let optsIdx=[correctIdx];
+  while(optsIdx.length<3){ const r=Math.floor(Math.random()*7); if(!optsIdx.includes(r)) optsIdx.push(r); }
+  optsIdx.sort(()=>Math.random()-0.5);
+  return {
+    media:`<div class="disp" style="font-size:1.25rem;">${days[i]} <span class="bn">(${daysBn[i]})</span></div><div class="bn hint" style="margin-top:6px;">এর পরের দিন কোনটি?</div>`,
+    hint:"সঠিক উত্তর বেছে নাও",
+    options: optsIdx.map(idx=>({label:`${days[idx]} <span class="bn">(${daysBn[idx]})</span>`, correct:idx===correctIdx})),
+    onAnswer: ()=>speak(days[correctIdx])
+  };
+}
+
+function genOppositeMatch(){
+  const pair = opposites[Math.floor(Math.random()*opposites.length)];
+  const askA = Math.random()<0.5;
+  const prompt = askA? pair.a : pair.b;
+  const correct = askA? pair.b : pair.a;
+  const promptEmo = askA? pair.ea : pair.eb;
+  let optsWords=[correct]; let optsEmo={[correct]: askA?pair.eb:pair.ea};
+  while(optsWords.length<3){
+    const rp = opposites[Math.floor(Math.random()*opposites.length)];
+    const useA = Math.random()<0.5;
+    const cand = useA? rp.a : rp.b;
+    const candEmo = useA? rp.ea : rp.eb;
+    if(!optsWords.includes(cand)){ optsWords.push(cand); optsEmo[cand]=candEmo; }
+  }
+  optsWords.sort(()=>Math.random()-0.5);
+  return {
+    media: `<div class="qemoji">${promptEmo}</div><div class="disp" style="font-size:1.25rem;">${prompt}</div>`,
+    hint:"এর বিপরীত শব্দ কোনটি?",
+    options: optsWords.map(w=>({label:`${optsEmo[w]} ${w}`, correct:w===correct})),
+    onAnswer: ()=>speak(correct)
+  };
+}
+
+function genNumberMatch(){
+  const n = Math.floor(Math.random()*20)+1;
+  let opts=[n];
+  while(opts.length<3){ const c=Math.floor(Math.random()*20)+1; if(!opts.includes(c)) opts.push(c); }
+  opts.sort(()=>Math.random()-0.5);
+  return {
+    media:`<div class="qemoji">🔊</div><button class="chip" id="replayBtnQ">🔊 আবার শুনো</button>`,
+    hint:"সঠিক সংখ্যাটি বাছাই করো",
+    options: opts.map(o=>({label:`${o}`, correct:o===n})),
+    onShow: ()=>speak(numberWord(n))
+  };
+}
+
+function genCountingGame(){
+  const n = Math.floor(Math.random()*10)+1;
+  let opts=[n];
+  while(opts.length<3){ const c=Math.floor(Math.random()*10)+1; if(!opts.includes(c)) opts.push(c); }
+  opts.sort(()=>Math.random()-0.5);
+  return {
+    media:`<div class="dotgrid">${'<div class="dot"></div>'.repeat(n)}</div>`,
+    hint:"কয়টি আছে গুনে বলো",
+    options: opts.map(o=>({label:`${o}`, correct:o===n})),
+    onAnswer: ()=>speak(numberWord(n))
+  };
+}
+
+/* ---------- UNSCRAMBLE THE WORD (custom, non-MCQ game) ---------- */
+function runUnscrambleGame(ch){
+  const pool = [...alphaWords, ...actions].filter(w=>/^[a-zA-Z]+$/.test(w.en) && w.en.length<=6);
+  let qIndex=0, score=0; const qCount=8;
+  const shuffled=[...pool].sort(()=>Math.random()-0.5).slice(0,qCount);
+  function showQ(){
+    if(qIndex>=qCount) return showResult();
+    const w = shuffled[qIndex];
+    const letters = w.en.toLowerCase().split('');
+    let scrambled = [...letters].sort(()=>Math.random()-0.5);
+    if(scrambled.join('')===letters.join('') && letters.length>1) scrambled.reverse();
+    let built = [];
+    chapterShell(ch, `
+      <div class="progressbar"><div style="width:${(qIndex/qCount)*100}%"></div></div>
+      <div class="qbox">
+        <div class="qemoji">${w.emo}</div>
+        <div id="builtWord" style="font-size:1.6rem;font-weight:800;min-height:2.2rem;letter-spacing:3px;"></div>
+        <div id="letterTiles" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+          ${scrambled.map((l,i)=>`<button class="chip" data-i="${i}" data-l="${l}">${l.toUpperCase()}</button>`).join('')}
+        </div>
+        <button class="chip" id="resetBtn" style="margin-top:10px;">🔄 আবার চেষ্টা করো</button>
+      </div>
+    `);
+    const builtEl = document.getElementById('builtWord');
+    function updateBuilt(){
+      builtEl.textContent = built.length ? built.join('').toUpperCase() : letters.map(()=>'_').join(' ');
+    }
+    updateBuilt();
+    function checkComplete(){
+      if(built.join('')===letters.join('')){
+        score++;
+        speak(w.en);
+        setTimeout(()=>{ qIndex++; showQ(); }, 1000);
+      }
+    }
+    document.querySelectorAll('#letterTiles .chip').forEach(t=>{
+      t.addEventListener('click', ()=>{
+        if(t.disabled) return;
+        built.push(t.dataset.l);
+        t.disabled = true; t.style.opacity='0.3';
+        updateBuilt();
+        checkComplete();
+      });
+    });
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      built = [];
+      document.querySelectorAll('#letterTiles .chip').forEach(t=>{ t.disabled=false; t.style.opacity='1'; });
+      updateBuilt();
+    });
+  }
+  function showResult(){
+    const stars = score>=qCount?3:score>=Math.ceil(qCount*0.6)?2:1;
+    completeChapter(ch.id, stars);
+    chapterShell(ch, `
+      <div class="qbox">
+        <div class="disp" style="font-size:1.3rem;">তুমি পেয়েছো ${score}/${qCount}</div>
+        <div style="font-size:2rem;margin:10px 0;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+        <button class="bigbtn green" id="homeBtn">🏠 হোমে ফিরে যাও</button>
+      </div>`);
+    document.getElementById('homeBtn').addEventListener('click', ()=>{route={view:'home'};render();});
+  }
+  showQ();
+}
+
 function renderGamesChapter(ch){
+  const gameList = [
+    {label:"🖼️ Match the Picture", fn:()=>runMiniQuiz(ch, animals.concat(fruits, colours), 8)},
+    {label:"🔤 Missing Letter", fn:()=>runMissingLetterGame(ch)},
+    {label:"🧠 Memory Game", fn:()=>runMemoryGame(ch)},
+    {label:"✅ True or False", fn:()=>runGenericQuiz(ch, 10, genTrueFalse)},
+    {label:"🔎 Odd One Out", fn:()=>runGenericQuiz(ch, 8, genOddOneOut)},
+    {label:"👂 Listen & Choose", fn:()=>runGenericQuiz(ch, 8, genListenChoose)},
+    {label:"🔡 Unscramble the Word", fn:()=>runUnscrambleGame(ch)},
+    {label:"🎨 Colour Match", fn:()=>runGenericQuiz(ch, 6, genColourMatch)},
+    {label:"🔺 Shape Hunt", fn:()=>runGenericQuiz(ch, 6, genShapeHunt)},
+    {label:"👨‍👩‍👧 Family Photo Match", fn:()=>runGenericQuiz(ch, 8, genFamilyMatch)},
+    {label:"🖐️ Body Part Match", fn:()=>runGenericQuiz(ch, 8, genBodyMatch)},
+    {label:"📅 Day After", fn:()=>runGenericQuiz(ch, 7, genDayAfter)},
+    {label:"↔️ Opposite Match", fn:()=>runGenericQuiz(ch, 8, genOppositeMatch)},
+    {label:"🔢 Number Word Match", fn:()=>runGenericQuiz(ch, 8, genNumberMatch)},
+    {label:"🔵 Counting Game", fn:()=>runGenericQuiz(ch, 8, genCountingGame)}
+  ];
+  const colors = ['#3FA9E0','#FF6F59','#5FBB63','#FFC745'];
+  const shadows = ['#2b84ad','#c9503f','#3f8a42','#c9a02e'];
   chapterShell(ch, `
     <div class="sectitle">Fun Games</div>
-    <div class="hint bn">একটি খেলা বেছে নাও</div>
-    <button class="bigbtn" id="matchBtn">🖼️ Match the Picture</button>
-    <button class="bigbtn coral" id="missBtn">🔤 Missing Letter</button>
-    <button class="bigbtn green" id="memBtn">🧠 Memory Game</button>
+    <div class="hint bn">একটি খেলা বেছে নাও (মোট ${gameList.length}টি খেলা আছে)</div>
+    ${gameList.map((g,i)=>`<button class="bigbtn" data-gi="${i}" style="background:${colors[i%4]};box-shadow:0 5px 0 ${shadows[i%4]};">${g.label}</button>`).join('')}
     <button class="bigbtn" id="finishBtn" style="background:#8b95ab;box-shadow:0 5px 0 #6b7690;">✅ Chapter শেষ করো</button>
   `);
-  document.getElementById('matchBtn').addEventListener('click', ()=>runMiniQuiz(ch, animals.concat(fruits, colours)));
-  document.getElementById('missBtn').addEventListener('click', ()=>runMissingLetterGame(ch));
-  document.getElementById('memBtn').addEventListener('click', ()=>runMemoryGame(ch));
+  app.querySelectorAll('[data-gi]').forEach(b=>{
+    b.addEventListener('click', ()=> gameList[parseInt(b.dataset.gi)].fn());
+  });
   document.getElementById('finishBtn').addEventListener('click', ()=>{
     completeChapter(ch.id, 3); showToast('খেলাধুলায় সেরা! ⭐⭐⭐'); route={view:'home'}; render();
   });
@@ -818,12 +1301,13 @@ function runMemoryGame(ch){
   const grid = document.getElementById('memgrid');
   cards.forEach((c,i)=>{
     const d=document.createElement('div');
-    d.className='memcard hidden'; d.dataset.i=i; d.dataset.en=c.en;
+    d.className='memcard hidden'; d.dataset.i=i; d.dataset.en=c.en; d.dataset.emo=c.emo;
     d.textContent='❓';
     d.addEventListener('click', ()=>{
       if(lock || d.classList.contains('matched') || d.classList.contains('flip')) return;
-      d.classList.remove('hidden'); d.classList.add('flip'); d.textContent=c.emo;
-      emojiFy(d);
+      d.classList.remove('hidden'); d.classList.add('flip');
+      d.innerHTML = `<div class="imgwrap" style="width:90%;height:90%;border-radius:8px;"><span class="emo-fallback">${c.emo}</span><img class="realimg" data-term="${c.en}" alt="${c.en}"></div>`;
+      loadRealImages(d);
       flipped.push(d);
       if(flipped.length===2){
         lock=true;
@@ -838,7 +1322,7 @@ function runMemoryGame(ch){
               setTimeout(()=>{ showToast('তুমি সব জোড়া মিলিয়েছো! ⭐⭐⭐'); route={view:'home'}; render(); }, 700);
             }
           } else {
-            flipped.forEach(f=>{ f.classList.remove('flip'); f.classList.add('hidden'); f.textContent='❓'; emojiFy(f); });
+            flipped.forEach(f=>{ f.classList.remove('flip'); f.classList.add('hidden'); f.textContent='❓'; });
           }
           flipped=[]; lock=false;
         }, 700);
@@ -854,16 +1338,17 @@ function renderQuizChapter(ch){
   const bank = [...alphaWords, ...colours, ...shapes, ...animals, ...fruits, ...vegetables, ...bodyParts, ...family, ...actions];
   chapterShell(ch, `
     <div class="sectitle">Final Quiz</div>
-    <div class="hint bn">সব অধ্যায় থেকে মিশ্র প্রশ্ন থাকবে — প্রস্তুত?</div>
+    <div class="hint bn">সব অধ্যায় থেকে মিশ্র প্রশ্ন থাকবে (৬০টি প্রশ্ন) — প্রস্তুত?</div>
     <button class="bigbtn" id="startBtn">🚀 কুইজ শুরু করো</button>
   `);
   document.getElementById('startBtn').addEventListener('click', ()=>{
-    const bigCh = {...ch}; // reuse mini quiz engine but with 10 questions
+    const bigCh = {...ch}; // reuse mini quiz engine but with 60 questions
     runBigQuiz(bigCh, bank);
   });
 }
+const realisticTerms = new Set([...animals, ...birds, ...fruits, ...bodyParts, ...family, ...actions].map(w=>w.en));
 function runBigQuiz(ch, data){
-  let qIndex=0, score=0; const qCount=10;
+  let qIndex=0, score=0; const qCount=Math.min(60, data.length);
   const shuffled=[...data].sort(()=>Math.random()-0.5).slice(0,qCount);
   function showQ(){
     if(qIndex>=qCount) return showResult();
@@ -874,13 +1359,18 @@ function runBigQuiz(ch, data){
       if(!opts.find(o=>o.en===cand.en)) opts.push(cand);
     }
     opts.sort(()=>Math.random()-0.5);
+    const useReal = realisticTerms.has(correct.en);
+    const mediaHtml = useReal
+      ? `<div class="imgwrap"><span class="emo-fallback">${correct.emo}</span><img class="realimg" data-term="${correct.en}" alt="${correct.en}"></div>`
+      : `<div class="qemoji">${correct.emo}</div>`;
     chapterShell(ch, `
       <div class="progressbar"><div style="width:${(qIndex/qCount)*100}%"></div></div>
       <div class="qbox">
-        <div class="qemoji">${correct.emo}</div>
+        ${mediaHtml}
         <div class="bn hint">এই ছবিটির ইংরেজি নাম কোনটি?</div>
         ${opts.map(o=>`<button class="qopt" data-en="${o.en}">${o.en}</button>`).join('')}
       </div>`);
+    loadRealImages(app);
     app.querySelectorAll('.qopt').forEach(b=>{
       b.addEventListener('click', ()=>{
         const isCorrect=b.dataset.en===correct.en;
@@ -896,14 +1386,15 @@ function runBigQuiz(ch, data){
     });
   }
   function showResult(){
-    const stars = score>=9?3:score>=6?2:1;
+    const stars = score>=Math.ceil(qCount*0.9)?3:score>=Math.ceil(qCount*0.6)?2:1;
     completeChapter(ch.id, stars);
     chapterShell(ch, `
       <div class="qbox">
         <div class="disp" style="font-size:1.3rem;">তুমি পেয়েছো ${score}/${qCount}</div>
         <div style="font-size:2rem;margin:10px 0;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
-        <div class="bn" style="margin-top:6px;">${score>=9?'অসাধারণ! তুমি ইংরেজিতে দক্ষ হয়ে উঠছো!':'আরও অনুশীলন করো, তুমি পারবে!'}</div>
+        <div class="bn" style="margin-top:6px;">${stars===3?'অসাধারণ! তুমি ইংরেজিতে দক্ষ হয়ে উঠছো!':'আরও অনুশীলন করো, তুমি পারবে!'}</div>
         <button class="bigbtn green" id="homeBtn">🏠 হোমে ফিরে যাও</button>
+
       </div>`);
     document.getElementById('homeBtn').addEventListener('click', ()=>{route={view:'home'};render();});
   }
